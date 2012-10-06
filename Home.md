@@ -1,13 +1,13 @@
-<img style="float: right" src="http://www.jorgenschaefer.de/images/circe.jpg"
-     title="Circe Offering the Cup to Odysseus, John William Waterhouse (1849–1917); currently in the Oldham Art Gallery, Oldham, U.K."
-     alt="">
-
 # Circe
 
 Circe is a **C**lient for **IRC** in **E**macs. It's one of several
 IRC clients for the versatile editor. It includes `lui.el`,
 a line-oriented user interface that can be used by other packages to
 create a similar user experience.
+
+<img src="http://www.jorgenschaefer.de/images/circe.jpg"
+     title="Circe Offering the Cup to Odysseus, John William Waterhouse (1849–1917); currently in the Oldham Art Gallery, Oldham, U.K."
+     alt="">
 
 ## Lui, the Linwise User Interface
 
