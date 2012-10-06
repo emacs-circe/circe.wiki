@@ -51,8 +51,8 @@ flood protection, etc. Some of the less common features include:
 
 It looks like Emacs. Except it has IRC.
 
-<a href="http://www.jorgenschaefer.de/images/circe.png" style="border: 0">
-  <img src="http://www.jorgenschaefer.de/images/circe-thumb.png"
+<a href="http://www.jorgenschaefer.de/images/circe-screenshot.png">
+  <img src="http://www.jorgenschaefer.de/images/circe-screenshot-thumb.png"
        title="Circe in a non-windowing Emacs"
        alt="Circe in a non-windowing Emacs">
 </a>
