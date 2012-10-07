@@ -18,7 +18,7 @@ It looks like Emacs. Except it has IRC.
 
 [[images/circe-screenshot-thumb.png]]
 
-[Full size version](images/circe-screenshot.png)
+[Full size version](wiki/images/circe-screenshot.png)
 
 
 ## Installation
