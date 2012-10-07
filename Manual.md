@@ -53,20 +53,20 @@ The command `M-x circe` should work as expected.
 
 ## Concepts
 
-When Circe connects to an IRC server, she creates a `server buffer`
+When Circe connects to an IRC server, she creates a _server buffer_
 which is dedicated only to this server. Even though it is the first
 buffer available for a connection, it's the least important for day to
 day usage of the client.
 
-As soon as you join a channel, Circe creates a `channel buffer` for
+As soon as you join a channel, Circe creates a _channel buffer_ for
 you, which will contain all data received from or sent to this channel.
 
-For private messages, Circe creates a `query buffer`, which is
+For private messages, Circe creates a _query buffer_, which is
 dedicated to the conversation with a single other individual. Circe
 tries to keep track of the nick of that individual.
 
 The channel in channel buffers and the other nick in query buffers is
-usually called the `target` of this buffer.
+usually called the _target_ of this buffer.
 
 Any text typed at the input line of any Circe buffer is sent as a
 message to the target. In a channel, this means you send this as a
