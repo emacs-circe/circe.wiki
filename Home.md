@@ -16,9 +16,8 @@ IRC clients for the versatile editor.
 
 It looks like Emacs. Except it has IRC.
 
-[[images/circe-screenshot-thumb.png]]
+[![Circe Screenshot](images/circe-screenshot-thumb.png)](images/circe-screenshot.png)
 
-[Full size version](images/circe-screenshot.png)
 
 ## Installation
 
