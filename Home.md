@@ -16,12 +16,9 @@ IRC clients for the versatile editor.
 
 It looks like Emacs. Except it has IRC.
 
-<a href="images/circe-screenshot.png">
-  <img src="images/circe-screenshot-thumb.png"
-       title="Circe in a non-windowing Emacs"
-       alt="Circe in a non-windowing Emacs">
-</a>
+[[images/circe-screenshot-thumb.png]]
 
+[Full size version](images/circe-screenshot.png)
 
 ## Installation
 
