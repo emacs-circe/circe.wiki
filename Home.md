@@ -5,20 +5,14 @@ IRC clients for the versatile editor.
 
 [[images/circe.jpg|alt=Circe Offering the Cup to Odysseus, John William Waterhouse (1849–1917); currently in the Oldham Art Gallery, Oldham, U.K.]]
 
+
 ## Documentation
 
-* [[Manual]], the Circe user manual
-* [[Lui]], the Linewise User Interface
+* [[Introduction to IRC]], if you do not know what IRC is.
 * [[Features]], a quick list of features of the client
-
-
-## Screenshot
-
-It looks like Emacs. Except it has IRC.
-
-[[images/circe-screenshot-thumb.png]]
-
-[Full size version](wiki/images/circe-screenshot.png)
+* [[Manual]], the Circe user manual
+* [[Hacking]], if you want to contribute to Circe
+* [[Lui]], the Linewise User Interface
 
 
 ## Installation
@@ -40,6 +34,15 @@ Then add the following to your `.emacs` file:
 
 The next time you start your Emacs, you should be able to use
 `M-x circe` to connect to IRC.
+
+
+## Screenshot
+
+It looks like Emacs. Except it has IRC.
+
+[[images/circe-screenshot-thumb.png]]
+
+[Full size version](wiki/images/circe-screenshot.png)
 
 
 ## Other Clients for Emacs
