@@ -4,7 +4,7 @@
 
 Circe is a **C**lient for **IRC** in **E**macs.
 
-_The picture shows "[Circe](en.wikipedia.org/wiki/Circe) Offering the Cup to Odysseus", by John William Waterhouse (1849–1917); currently in the Oldham Art Gallery, Oldham, U.K._
+_The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup to Odysseus", by John William Waterhouse (1849–1917); currently in the Oldham Art Gallery, Oldham, U.K._
 
 ## Documentation
 
