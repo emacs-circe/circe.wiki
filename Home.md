@@ -20,7 +20,7 @@ _The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup
 * [[Configuration]], more elaborate configurations for Circe
 * [[Commands]], an overview of Circe commands
 
-### Programmers
+### Programmer
 
 * [[Hacking]], if you want to contribute to Circe
 * [[Libraries]], general-purpose libraries provided by the Circe distribution
