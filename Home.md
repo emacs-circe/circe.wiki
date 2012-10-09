@@ -4,6 +4,10 @@
 
 Circe is a **C**lient for **IRC** in **E**macs.
 
+It integrates well with the rest of the editor, using standard Emacs
+key bindings and indicating activity in channels in the status bar so
+it stays out of your way unless you want to use it.
+
 _The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup to Odysseus", by John William Waterhouse (1849–1917); currently in the Oldham Art Gallery, Oldham, U.K._
 
 ## Documentation
