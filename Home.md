@@ -12,12 +12,18 @@ _The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup
 
 ## Documentation
 
+### User
+
 * [[Introduction to IRC]], if you do not know what IRC is.
 * [[Features]], a quick list of features of the client
 * [[Manual]], the Circe user manual
-* [[Hacking]], if you want to contribute to Circe
-* [[Lui]], the Linewise User Interface
+* [[Configuration]], more elaborate configurations for Circe
+* [[Commands]], an overview of Circe commands
 
+### Programmers
+
+* [[Hacking]], if you want to contribute to Circe
+* [[Libraries]], general-purpose libraries provided by the Circe distribution
 
 ## Installation
 
