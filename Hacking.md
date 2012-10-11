@@ -1,7 +1,23 @@
 # Hacking on Circe
 
-This is not very well done yet. Basically some contents from the old
-Texinfo manual. Would need some work.
+
+## Emacs Compatibility
+
+Circe should _work best_ on the current major release of Emacs. It
+should _work at all_ with the last major release of Emacs.
+
+As of 2012-10-11, this means:
+
+* Emacs 23 should be able to run Circe without errors. Some defaults
+  might be weird or non-functional, but those should be noted in the
+  documentation.
+* Emacs 24 (release) should work flawlessly and have sane defaults.
+  This is the main concern.
+* Emacs bzr should also work, but this is the least concern of the
+  three.
+
+Older versions (22 and earlier) are simply not relevant to Circe
+anymore.
 
 
 ## Extension Modules
@@ -17,23 +33,6 @@ two commands, named `enable-circe-grovel` and
 
 It is also advisable that the enable function be annotated with an
 autoloads line.
-
-
-## Design Decisions
-
-The basic design decision behind Circe is the separation of the
-frontend or user interface from the backend. The frontend is now
-called Lui, the Linewise User Interface, which provides all user
-interface related functions behind a clean abstraction layer. The next
-step is to separate an IRC library from the rest of Circe, so that
-Circe only needs to provide the communication layer between the two.
-
-Circe does not try to find old server or channel buffers when a new
-connection attempt is done. Instead, new buffers are created all the
-time. If you need to reconnect to a server, use the `M-x
-circe-reconnect` command. In the future, it might be possible to find a
-suitable old server buffer which is currently not connected, and use it
-to connect to IRC.
 
 The extension modules should not use minor modes. When a number of
 modules are loaded, any major mode help buffer is croweded with those
