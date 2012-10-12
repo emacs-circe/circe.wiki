@@ -1,77 +1,100 @@
 # Configuration Examples
 
-These examples should go into your `.emacs` file.
+These examples should go into your `~/.emacs` file.
+
+
+## Network Configuration
+
+If you join the same networks regularly, you can configure the default
+values easily.
+
+```Lisp
+(setq circe-network-options
+      `(("Freenode"
+         :nick "forcer"
+         :channels ("#emacs" "#emacs-circe")
+         :nickserv-password ,freenode-passwd
+         )))
+```
+
+Once you have that, you can just use `M-x circe RET Freenode RET` to
+connect to IRC.
+
+Please note that the example uses password variables. It's usually a
+good idea to keep your passwords out of your `.emacs`. I use a
+`~/.private.el` file that just sets my passwords for me:
+
+```Lisp
+(setq freenode-password "top-secret-string")
+```
+
+Then I can just use `(load-file "~/.private.el")` before I use
+passwords in my `.emacs`.
 
 
 ## Quick IRC Command
 
-If you have your regular network(s), it can be useful to have a simple
-command to connect to them all.
+If you have a number of networks you use, it can be useful to have a
+simple command to connect to them all.
 
 ```Lisp
 (defun irc ()
   "Connect to IRC"
   (interactive)
-  (circe "irc.freenode.net" 6667 "freenode")
-  )
+  (circe "Freenode")
+  (circe "Bitlbee")
+  (circe "IRCnet"))
 ```
 
-You can add as many lines similar to the `circe` line there as you
-like. The first argument is the server, the second the port, and the
-third the network this connects to – this is important for other
-configurations below.
 
+## Spell Checker
 
-## Auto-Join Channels
-
-Circe can join channels for you.
+Circe's user interface, Lui, comes with spellchecking support. You can
+configure per-channel dictionaries. The following example will enable
+flyspell in Lui globally, and use the `american` dictionary by
+default, except in the channel `#hamburg`, where it will use
+`german8`.
 
 ```Lisp
-(setq circe-server-auto-join-channels '(("^freenode$"
-                                         "#emacs" "#emacs-circe")))
+  (setq lui-flyspell-p t
+        lui-flyspell-alist '(("#hamburg" "german8")
+                             (".*" "american"))
+        )
 ```
 
-This will automatically join the channels `#emacs` and `#emacs-circe`
-if yource `circe` command specified the `"freenode"` network.
 
+## Hiding the Join/Part Spam
 
-## Nickserv
+Say you don't want Circe to show `JOIN`, `PART` and `QUIT` messages.
+You have two options.
 
-Nickserv is a service for registering nicks on IRC. It requires a
-password, and it's usually a good idea to keep your passwords out of
-your `.emacs`. I use a `~/.private.el` file that just sets my
-passwords for me:
+First, Circe comes with a special feature to reduce such spam. If
+enabled, Circe will hide `JOIN`, `PART` and `QUIT` messages. If a user
+speaks, Circe will say that this is the first activity of this user,
+and how long ago they joined. Once they have spoken up like this,
+Circe will show `PART` and `QUIT` normally.
+
+To enable this feature globally, simply add this to your `.emacs`:
 
 ```Lisp
-(setq freenode-password "top-secret-string"
-      bitlbee-password "another-one")
+(setq circe-reduce-joinpart-spam t)
 ```
 
-Then the following in your `.emacs` works:
+Alternatively, you can pass `:reduce-joinpart-spam t` to your network
+specification to enable this feature locally.
+
+
+circe-format-server-topic "*** Topic change by {origin}: {topic-diff}"
+
+
+## Hiding Other Messages
+
+Let's say you don't want to see `JOIN` messages at all (this code
+works for other IRC commands, too). You can do this by simply
+installing a display handler for a command that does nothing.
 
 ```Lisp
-(load-file "~/.private.el")
-
-(setq circe-nickserv-auth-info
-      `(("freenode" "freenode" "FreenodeNick" ,freenode-password)
-        ("bitlbee" "bitlbee" "BitlbeeNick" ,bitlbee-password)))
-```
-
-This tells Circe that on the network `"freenode"` (your choice when
-issuing the `circe` command), using the Nickserv style `"freenode"`
-(specified in the `circe-nickserv-style-list` variable), Circe will
-identify with NickServ as FreenodeNick with the password specified in
-your `~/.private.el`.
-
-
-## Highlight all nicks
-
-You activate the module by typing `M-x
-enable-circe-highlight-all-nicks`. If you want nick-highlighting as
-default behavior add this line to your `.emacs`.
-
-```Lisp
-(enable-circe-highlight-all-nicks)
+(circe-set-display-handler "JOIN" (lambda (&rest ignored) nil))
 ```
 
 
@@ -89,3 +112,37 @@ To enable logging add
 ```
 
 into your `.emacs` or enable it manually with `M-x enable-circe-log`.
+
+
+## Topic Diffs
+
+Some channels have very long topics. When they change, it's difficult
+to tell what of it exactly changed. Circe has a feature to actually
+display a diff for a topic change. Try it!
+
+```Lisp
+(setq circe-format-server-topic "*** Topic change by {origin}: {topic-diff}")
+```
+
+
+## Spelling Training
+
+Sometimes, there are typos you just do over and over again. You can
+tell Circe (or rather, Lui) to simply not send lines containing those
+misspellings.
+
+```Lisp
+(add-hook 'lui-pre-input-hook 'fc-there-is-no-wether)
+
+(defun fc-there-is-no-wether ()
+  "Throw an error when the buffer contains \"wether\".
+Or other words I used repeatedly."
+  (goto-char (point-min))
+  (when (re-search-forward (regexp-opt '("wether"
+                                         "occurence" "occurrance"
+                                         "occurance"
+                                         )
+                                       'words)
+                           nil t)
+    (error "It's \"whether\" and \"occurrence\"!")))
+```
