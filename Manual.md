@@ -20,7 +20,7 @@ If you connect to Freenode, you can visit us in the channel
 buffer. Another good channel to hang out in is `#emacs`.
 
 
-## Extended Installation
+## Compiling Circe
 
 Circe comes with a `build.sh` script to compile the lisp files and
 provide autoloads. This can speed up startup and run time.
@@ -73,15 +73,6 @@ message to the target. In a channel, this means you send this as a
 message to the channel; in a query, this is sent as a private message
 to the corresponding nick. But when the line starts with a slash, it
 is considered to be a command.
-
-
-## Basic Configuration
-
-Circe is easily configurable using Emacs' Customize feature. Juse type
-`M-x customize-group RET circe RET` for a list of options. Circe does
-use the Linewise User Interface for user interaction, though, so more
-options can be found in the `lui` group, accessible with
-`M-x customize-group RET lui RET`.
 
 
 ## Further Reading
