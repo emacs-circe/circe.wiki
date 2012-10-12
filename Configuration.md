@@ -135,7 +135,7 @@ misspellings.
 (add-hook 'lui-pre-input-hook 'fc-there-is-no-wether)
 
 (defun fc-there-is-no-wether ()
-  "Throw an error when the buffer contains \"wether\".
+  "Throw an error when the buffer contains \\"wether\\".
 Or other words I used repeatedly."
   (goto-char (point-min))
   (when (re-search-forward (regexp-opt '("wether"
@@ -144,5 +144,5 @@ Or other words I used repeatedly."
                                          )
                                        'words)
                            nil t)
-    (error "It's \"whether\" and \"occurrence\"!")))
+    (error "It's \\"whether\\" and \\"occurrence\\"!")))
 ```
