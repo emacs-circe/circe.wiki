@@ -1,6 +1,10 @@
 # Configuration Examples
 
-These examples should go into your `~/.emacs` file.
+Circe and Lui both provide extensive configuration options using Emacs'
+Customize interface. Take a look at `M-x customize-group RET circe RET`
+and `M-x customize-group RET lui RET`.
+
+The following more advanced examples should go into your `~/.emacs` file.
 
 
 ## Network Configuration
