@@ -109,13 +109,12 @@ a logging enabled chat buffer is closed its contents will be saved in
 a log file. When you enter the same chat again the log will be
 inserted.
 
-To enable logging add
+To enable logging, use `M-x enable-lui-logging` or add the following
+to your `.emacs`:
 
 ```Lisp
-(enable-circe-log)
+(enable-lui-logging)
 ```
-
-into your `.emacs` or enable it manually with `M-x enable-circe-log`.
 
 
 ## Topic Diffs
