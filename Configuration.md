@@ -117,6 +117,18 @@ to your `.emacs`:
 ```
 
 
+## Automatic Pasting
+
+Circe (actually, lui) has the ability to intercept long pastes if it
+is done in a single input. Lui will then ask if the user would prefer
+to use a paste service.
+
+```Lisp
+(require 'lui-autopaste)
+(add-hook 'circe-channel-mode-hook 'enable-lui-autopaste)
+```
+
+
 ## Topic Diffs
 
 Some channels have very long topics. When they change, it's difficult
