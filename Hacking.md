@@ -10,7 +10,10 @@
   https://github.com/jorgenschaefer/circe/downloads
 - Upload circe-X.Y.tar, lui-X.Y.tar, tracking.el and lcs.el via
   http://marmalade-repo.org/
-
+- Only once _any_ `circe*` files change, add `" devel"` to the
+  `circe-version` variable in `circe.el.
+- Only once _any_ `lui*` files change, add `" devel"` to the
+  `lui-version` variable in `lui.el.
 
 ## Emacs Compatibility
 
