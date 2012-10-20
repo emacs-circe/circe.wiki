@@ -16,6 +16,7 @@ _The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup
 
 * [[Introduction to IRC]], if you do not know what IRC is.
 * [[Features]], a quick list of features of the client
+* [[News]], user-visible changes between releases
 * [[Manual]], the Circe user manual
 * [[Configuration]], more elaborate configurations for Circe
 * [[Commands]], an overview of Circe commands
