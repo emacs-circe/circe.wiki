@@ -4,13 +4,16 @@ This file documents user-visible changes between releases of Circe.
 This includes changes to the libraries in Circe: Lui, tracking and
 lcs.
 
-## Changes since version 1.0
+## Changes since version 0.5
 
-Strictly speaking, Circe never had a version 1.0. The commit messages
-at some point talked about "Circe 2", but that never got finished.
+Circe's version history is a bit confusing. Old versions from CVS had
+a time stamp as a version. The commit messages at some point talked
+about "Circe 2", but that never got finished. There never was an
+official release of Circe 1.0.
 
 The author of Circe, Jorgen Schäfer, had a lengthy break sometime from
-2006 to 2012. We define version 1.0 as the state on Januar 1st, 2007.
+2006 to 2012. We define the state of Circe on Januar 1st, 2007 as
+version 0.5.
 
 The following lists user-visible changes since then.
 
