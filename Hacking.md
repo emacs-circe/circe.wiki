@@ -1,6 +1,17 @@
 # Hacking on Circe
 
 
+## Release Process
+
+- Run `build.sh release`
+- Re-check version numbers
+- Push tags via `git push --tags`
+- Upload release/circe-X.Y.tar.gz via
+  https://github.com/jorgenschaefer/circe/downloads
+- Upload circe-X.Y.tar, lui-X.Y.tar, tracking.el and lcs.el via
+  http://marmalade-repo.org/
+
+
 ## Emacs Compatibility
 
 Circe should _work best_ on the current major release of Emacs. It
