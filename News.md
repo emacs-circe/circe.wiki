@@ -19,7 +19,11 @@ The following lists user-visible changes since then.
 
 ### All
 
-We are now on github. As you already noticed, as you are reading this.
+- We are now on github. As you already noticed, as you are reading
+  this.
+- Circe, Lui, tracking and lcs are now all on the
+  [Marmalade repository](http://marmalade-repo.org/), so you can
+  install them with `M-x package-install`
 
 ### Circe
 
@@ -89,6 +93,9 @@ We are now on github. As you already noticed, as you are reading this.
   buttons. This should improve speed considerably.
 - `lui-format` now can take formatting options. (lui-format "{pi:.2f}"
   3.14159) is equivalent to (format "%.2f" 3.14159).
+- `lui-logging.el` has been reworked to allow a queue of messages to
+  be written to disk, to avoid continuous disk strain on very busy
+  channels.
 - `lui-autopaste.el` is a new extension that will (after user
   confirmation) use an external paste service if the input is too
   long.
