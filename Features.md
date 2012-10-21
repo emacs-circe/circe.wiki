@@ -13,8 +13,8 @@ flood protection, etc. Some of the less common features include:
   still figure out what is going on in case someone starts talking
   with them.
 * Both the ignore and fool features do not only ignore people, but try
-  to be smart about ignoring also ignoring those who address the
-  ignored person.
+  to be smart about also ignoring those who address the ignored
+  person.
 * Special netsplit handling to avoid the resulting flood.</li>
 * Time stamps do not get copied when chat text is copied using Emacs
   commands.
