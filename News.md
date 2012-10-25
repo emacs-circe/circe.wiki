@@ -42,11 +42,11 @@ The following lists user-visible changes since then.
   sorted by recent activity, so you should get correct completions on
   the first try most of the time. Completing on an empty string even
   completes the last active user.
-- Circe can now protect against join/part spam. When
-  `circe-reduce-joinpart-spam` is set to a true value, Circe will not
-  show JOIN, PART, QUIT or NICK messages for a user until the first
-  time they actually talk on a channel. In that case, Circe will add a
-  note on how long ago they joined the channel.
+- Circe can now protect against lurker spam. When
+  `circe-reduce-lurker-spam` is set to a true value, Circe will not
+  show `JOIN`, `PART`, `QUIT` or `NICK` messages for a user until the
+  first time they actually talk on a channel. When they do, Circe will
+  add a note on how long ago they had joined the channel.
 - Nicks in the current channel are now always considered correctly
   spelled by flyspell.
 - Circe can now regain a preferred nick via NickServ's `GHOST`
