@@ -24,7 +24,15 @@ _The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup
 ### Programmer
 
 * [[Hacking]], if you want to contribute to Circe
-* [[Libraries]], general-purpose libraries provided by the Circe distribution
+
+#### Libraries
+
+The Circe repository is also home to a number of libraries that are
+distributed separately and can be used in other programs.
+
+* [[Lui]], the Linewise User Interface
+* [[Tracking]], a buffer tracking library
+* [[lcs]], find largest common sequence and create diffs
 
 ## Installation
 
