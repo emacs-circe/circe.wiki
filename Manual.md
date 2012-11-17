@@ -45,7 +45,7 @@ Circe files. To use it, simply add the following to your `.emacs`:
 
 ```Lisp
 (add-to-list 'load-path "~/.emacs.d/lisp/circe/build")
-(require 'circe-auto)
+(require 'circe-autoloads)
 ```
 
 The command `M-x circe` should work as expected.
