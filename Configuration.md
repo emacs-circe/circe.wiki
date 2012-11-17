@@ -245,3 +245,19 @@ for the rest of the session.
     (eval-after-load 'circe
       '(defun lui-irc-propertize (&rest args)))
 
+
+## Define a Command
+
+Defining a new slash-command in Circe is trivially easy.  Just define a
+function with a name like circe-command-FOO where FOO, in uppercase, is
+the name of the slash command.  When the command is invoked from the Circe
+prompt, this function is called with a single argument: a string of all
+text given after the command name (and one space) on the command line.  It
+is the responsibility of the command to parse its arguments further.
+
+    (defun circe-command-RECONNECT (&optional ignored)
+      (circe-reconnect))
+
+Note, some of the built-in commands have longer lists of arguments and
+'interactive' forms.  These are simply to allow those commands to be
+called in other contexts such from key bindings or the M-x prompt.
