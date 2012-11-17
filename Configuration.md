@@ -161,3 +161,90 @@ Or other words I used repeatedly."
                            nil t)
     (error "It's \\"whether\\" and \\"occurrence\\"!")))
 ```
+
+## Channel Name in the Prompt
+
+    (add-hook 'circe-chat-mode-hook 'my-circe-prompt)
+    (defun my-circe-prompt ()
+      (lui-set-prompt
+       (concat (propertize (concat (buffer-name) ">")
+                           'face 'circe-prompt-face)
+               " ")))
+
+
+## Timestamps in Margins
+
+Emacs 23 added a feature called 'margins' which lets you have annotations
+in a margin area to the right or left of a buffer.  Circe is able to put
+the timestamps in this area.  Below is an example of how to do this.  Note
+that in addition to telling Circe to use margins, you also need to tell
+emacs to turn on margins for your circe buffers.
+
+    (setq
+     lui-time-stamp-position 'right-margin
+     lui-time-stamp-format "%H:%M")
+
+    (add-hook 'lui-mode-hook 'my-circe-set-margin)
+    (defun my-circe-set-margin ()
+      (setq right-margin-width 5))
+
+
+## Chanop Commands
+
+The optional module circe-chanop provides the chanop commands `/MODE`,
+`/BANS`, `/KICK`, `/GETOP`, and `/DROPOP`.  To enable these commands:
+
+    (eval-after-load 'circe '(require 'circe-chanop))
+
+
+## Selectively Disable Tracking
+
+Tracking can be fine-tuned on a per-buffer basis by configuring the
+variable `tracking-ignored-buffers`.  The value of this variable is a list
+of regular expressions or conses.  Regular expressions cover the simple
+case: tracking will be disabled for any buffer whose name is matched by
+one of the regular expressions.  Giving a cons allows you more control.
+That form is a regular expression consed to a list of faces for which
+tracking is selectively enabled.  The cons form is what you usually want,
+because you still want tracking to work when somebody says your name in a
+channel that you are otherwise ignoring.  The simple form might look like
+this in your config:
+
+    (setq tracking-ignored-buffers '("#emacs"))
+
+The cons form that allows you to still track when your nickname is said
+would look like this:
+
+    (setq tracking-ignored-buffers '(("#emacs" circe-highlight-nick-face)))
+
+Do remember, though, that the channel names are given as regular
+expressions, not simple strings, so "#c" would match not only "#c", but
+also "#chat".  To match only "#c", give the regular expression "#c$".
+
+
+## Auto-track Ignored Channels on Talk
+
+Let's say you've set up your `tracking-ignored-buffers` as described above
+to not track certain channels that you usually don't care to follow.  But
+what if occasionally you do want to track those channels, like when you're
+actively conversing in them?  The following code lets you do just that.
+It advises `circe-command-SAY` so that if you speak in one of your
+untracked channels, tracking will automatically be enabled in that channel
+for the rest of the session.
+
+    (eval-after-load 'circe
+      '(progn
+         (defadvice circe-command-SAY (after jjf-circe-unignore-target)
+           (let ((ignored (tracking-ignored-p (current-buffer) nil)))
+             (when ignored
+               (setq tracking-ignored-buffers
+                     (remove ignored tracking-ignored-buffers))
+               (message "This buffer will now be tracked."))))
+         (ad-activate 'circe-command-SAY)))
+
+
+## Strip mIRC Color Codes
+
+    (eval-after-load 'circe
+      '(defun lui-irc-propertize (&rest args)))
+
