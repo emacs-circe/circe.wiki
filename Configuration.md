@@ -81,14 +81,11 @@ Circe will show `PART` and `QUIT` normally.
 To enable this feature globally, simply add this to your `.emacs`:
 
 ```Lisp
-(setq circe-reduce-joinpart-spam t)
+(setq circe-reduce-lurker-spam t)
 ```
 
-Alternatively, you can pass `:reduce-joinpart-spam t` to your network
+Alternatively, you can pass `:reduce-lurker-spam t` to your network
 specification to enable this feature locally.
-
-
-circe-format-server-topic "*** Topic change by {origin}: {topic-diff}"
 
 
 ## Hiding Other Messages
