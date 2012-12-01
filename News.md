@@ -4,7 +4,7 @@ This file documents user-visible changes between releases of Circe.
 This includes changes to the libraries in Circe: Lui, tracking and
 lcs.
 
-## Changes since version 0.5
+## New in version 1.0 (since 0.5)
 
 Circe's version history is a bit confusing. Old versions from CVS had
 a time stamp as a version. The commit messages at some point talked
@@ -50,16 +50,22 @@ The following lists user-visible changes since then.
 - Nicks in the current channel are now always considered correctly
   spelled by flyspell.
 - Circe can now regain a preferred nick via NickServ's `GHOST`
-  command. See `circe-auto-regain-p` for more information.
+  command. See `circe-nickserv-ghost-style` for more information.
+- The fool system has been extended to allow setting of any property
+  or face. See `circe-default-properties`.
+- When auto-joining channels, Circe can now optionally avoid popping
+  up channel windows. See
+  `circe-new-buffer-behavior-ignore-auto-joins` for how this works.
 - New user command: `circe-reconnect-all`. Calls `circe-reconnect` in
   all server buffers.
 - New IRC commands: `/FOOL` and `/UNFOOL`.
 - IRC color support is now enabled by default.
 - Circe now supports Bitlbee for automatic authentication.
 - TLS encrypted connections to IRC servers are now supported.
-- New supported numerics: 310 (WHOIS available for help), 328 (channel
-  homepage), 329 (topic set on), 330 (WHOIS logged in as), 470
-  (channel forwarding), 671 (WHOIS secure connection)
+- New supported numerics: 020 (please wait), 042 (unique ID is), 310
+  (WHOIS available for help), 328 (channel homepage), 329 (topic set
+  on), 330 (WHOIS logged in as), 470 (channel forwarding), 671 (WHOIS
+  secure connection)
 - `build.sh` replaces the old Makefile to create byte-compiled lisp
   files and a corresponding autoloads file.
 - Circe now does non-blocking connects by default, speeding up
