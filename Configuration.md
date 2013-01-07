@@ -186,6 +186,23 @@ emacs to turn on margins for your circe buffers.
       (setq right-margin-width 5))
 
 
+## Fluid-width windows
+
+Thanks to several interesting emacs features, Lui buffers can be made to dynamically fit arbitrary window sizes without turning ugly, even with right-aligned time-stamps.  For this, put right-aligned time-stamps into the margin, preferably enable `fringes-outside-margins`, disable filling, enable word wrapping, and set `wrap-prefix` to a preferred value, e.g. the string you had in `lui-fill-type`. (The non-string values accepted in `lui-fill-type` are sadly not accepted here.)
+
+    (setq
+     lui-time-stamp-position 'right-margin
+     lui-fill-type nil)
+
+    (add-hook 'lui-mode-hook 'my-lui-setup)
+    (defun my-lui-setup ()
+      (setq
+       fringes-outside-margins t
+       right-margin-width 5
+       word-wrap t
+       wrap-prefix "    "))
+
+
 ## Chanop Commands
 
 The optional module circe-chanop provides the chanop commands `/MODE`,
