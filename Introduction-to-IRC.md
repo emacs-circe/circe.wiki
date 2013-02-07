@@ -7,7 +7,7 @@ There are many IRC networks out there, for example Freenode, IRCnet
 and EFnet. Those networks are never connected to each other, and
 provide different features.
 
-Ever user on an IRC network has a unique `nickname`. This nickname,
+Every user on an IRC network has a unique `nickname`. This nickname,
 or `nick` for short, is used for most IRC commands to identify a
 person.
 
