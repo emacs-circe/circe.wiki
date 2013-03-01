@@ -4,7 +4,26 @@ This file documents user-visible changes between releases of Circe.
 This includes changes to the libraries in Circe: Lui, tracking and
 lcs.
 
-## New in version 1.0 (since 0.5)
+## New in version 1.1, released 2013-03-01
+
+- If a user leaves the channel and rejoins within a short time under
+  the same nick, Circe will now remember the active/lurker state of
+  that user.
+- Circe now can also set a user as "lurker" again if they haven't been
+  speaking for a while. This is disabled by default. See
+  `circe-active-users-timeout` for more information.
+- The heuristic to identify whether lisp symbol in the channel buffer
+  is a function or a variable has slightly improved.
+- The variable `tracking-ignored-buffers` allows functions in addition
+  to regular expressions now.
+- Newer versions of bitlbee are now supported out of the box.
+- Additionally, there were various bugfixes.
+
+Thanks to Taylan Ulrich B and John Foerch for their contributions.
+Circe wouldn't be where it is without you.
+
+
+## New in version 1.0 (since 0.5), released 2012-12-01
 
 Circe's version history is a bit confusing. Old versions from CVS had
 a time stamp as a version. The commit messages at some point talked
