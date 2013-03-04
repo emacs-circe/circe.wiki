@@ -8,6 +8,10 @@ that had activity. The user then can cycle through them using
 Using a single library means many different modes and coexist happily
 with a single user interface.
 
+## Mode Line Support
+
+The string variable `tracking-mode-line-buffers` should be added to your mode line to show which IRC channels have seen updates.
+
 ## Programmer Usage
 
 The interface functions are:
