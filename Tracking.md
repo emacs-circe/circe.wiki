@@ -10,7 +10,7 @@ with a single user interface.
 
 ## Mode Line Support
 
-The string variable `tracking-mode-line-buffers` should be added to your mode line to show which IRC channels have seen updates.
+The string variable `tracking-mode-line-buffers` should be added to your mode line to show which IRC channels have seen updates. This happens by default, but if you heavily customize your mode line, you might lose it.
 
 ## Programmer Usage
 
