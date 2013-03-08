@@ -7,7 +7,8 @@ and `M-x customize-group RET lui RET`.
 The following more advanced examples should go into your `~/.emacs` file.
 
 
-## Network Configuration
+## Circe
+### Network Configuration
 
 If you join the same networks regularly, you can configure the default
 values easily.
@@ -36,7 +37,7 @@ Then I can just use `(load-file "~/.private.el")` before I use
 passwords in my `.emacs`.
 
 
-## Quick IRC Command
+### Quick IRC Command
 
 If you have a number of networks you use, it can be useful to have a
 simple command to connect to them all.
@@ -51,23 +52,7 @@ simple command to connect to them all.
 ```
 
 
-## Spell Checker
-
-Circe's user interface, Lui, comes with spellchecking support. You can
-configure per-channel dictionaries. The following example will enable
-flyspell in Lui globally, and use the `american` dictionary by
-default, except in the channel `#hamburg`, where it will use
-`german8`.
-
-```Lisp
-  (setq lui-flyspell-p t
-        lui-flyspell-alist '(("#hamburg" "german8")
-                             (".*" "american"))
-        )
-```
-
-
-## Hiding the Join/Part Spam
+### Hiding the Join/Part Spam
 
 Say you don't want Circe to show `JOIN`, `PART` and `QUIT` messages.
 You have two options.
@@ -88,7 +73,7 @@ Alternatively, you can pass `:reduce-lurker-spam t` to your network
 specification to enable this feature locally.
 
 
-## Hiding Other Messages
+### Hiding Other Messages
 
 Let's say you don't want to see `JOIN` messages at all (this code
 works for other IRC commands, too). You can do this by simply
@@ -99,7 +84,87 @@ installing a display handler for a command that does nothing.
 ```
 
 
-## Logging
+### Automatic Pasting
+
+Circe (actually, lui) has the ability to intercept long pastes if it
+is done in a single input. Lui will then ask if the user would prefer
+to use a paste service.
+
+```Lisp
+(require 'lui-autopaste)
+(add-hook 'circe-channel-mode-hook 'enable-lui-autopaste)
+```
+
+
+### Topic Diffs
+
+Some channels have very long topics. When they change, it's difficult
+to tell what of it exactly changed. Circe has a feature to actually
+display a diff for a topic change. Try it!
+
+```Lisp
+(setq circe-format-server-topic "*** Topic change by {origin}: {topic-diff}")
+```
+
+
+### Channel Name in the Prompt
+
+    (add-hook 'circe-chat-mode-hook 'my-circe-prompt)
+    (defun my-circe-prompt ()
+      (lui-set-prompt
+       (concat (propertize (concat (buffer-name) ">")
+                           'face 'circe-prompt-face)
+               " ")))
+
+
+### Chanop Commands
+
+The optional module circe-chanop provides the chanop commands `/MODE`,
+`/BANS`, `/KICK`, `/GETOP`, and `/DROPOP`.  To enable these commands:
+
+    (eval-after-load 'circe '(require 'circe-chanop))
+
+
+### Strip mIRC Color Codes
+
+    (eval-after-load 'circe
+      '(defun lui-irc-propertize (&rest args)))
+
+
+### Define a Command
+
+Defining a new slash-command in Circe is trivially easy.  Just define a
+function with a name like circe-command-FOO where FOO, in uppercase, is
+the name of the slash command.  When the command is invoked from the Circe
+prompt, this function is called with a single argument: a string of all
+text given after the command name (and one space) on the command line.  It
+is the responsibility of the command to parse its arguments further.
+
+    (defun circe-command-RECONNECT (&optional ignored)
+      (circe-reconnect))
+
+Note, some of the built-in commands have longer lists of arguments and
+'interactive' forms.  These are simply to allow those commands to be
+called in other contexts such from key bindings or the M-x prompt.
+
+
+## Lui
+### Spell Checker
+
+Circe's user interface, Lui, comes with spellchecking support. You can
+configure per-channel dictionaries. The following example will enable
+flyspell in Lui globally, and use the `american` dictionary by
+default, except in the channel `#hamburg`, where it will use
+`german8`.
+
+```Lisp
+  (setq lui-flyspell-p t
+        lui-flyspell-alist '(("#hamburg" "german8")
+                             (".*" "american")))
+```
+
+
+### Logging
 
 The logging module provides a history of chat conversations. Whenever
 a logging enabled chat buffer is closed its contents will be saved in
@@ -114,30 +179,7 @@ to your `.emacs`:
 ```
 
 
-## Automatic Pasting
-
-Circe (actually, lui) has the ability to intercept long pastes if it
-is done in a single input. Lui will then ask if the user would prefer
-to use a paste service.
-
-```Lisp
-(require 'lui-autopaste)
-(add-hook 'circe-channel-mode-hook 'enable-lui-autopaste)
-```
-
-
-## Topic Diffs
-
-Some channels have very long topics. When they change, it's difficult
-to tell what of it exactly changed. Circe has a feature to actually
-display a diff for a topic change. Try it!
-
-```Lisp
-(setq circe-format-server-topic "*** Topic change by {origin}: {topic-diff}")
-```
-
-
-## Spelling Training
+### Spelling Training
 
 Sometimes, there are typos you just do over and over again. You can
 tell Circe (or rather, Lui) to simply not send lines containing those
@@ -159,17 +201,7 @@ Or other words I used repeatedly."
     (error "It's \\"whether\\" and \\"occurrence\\"!")))
 ```
 
-## Channel Name in the Prompt
-
-    (add-hook 'circe-chat-mode-hook 'my-circe-prompt)
-    (defun my-circe-prompt ()
-      (lui-set-prompt
-       (concat (propertize (concat (buffer-name) ">")
-                           'face 'circe-prompt-face)
-               " ")))
-
-
-## Timestamps in Margins
+### Timestamps in Margins
 
 Emacs 23 added a feature called 'margins' which lets you have annotations
 in a margin area to the right or left of a buffer.  Circe is able to put
@@ -186,7 +218,7 @@ emacs to turn on margins for your circe buffers.
       (setq right-margin-width 5))
 
 
-## Fluid-width windows
+### Fluid-width windows
 
 Thanks to several interesting emacs features, Lui buffers can be made to dynamically fit arbitrary window sizes without turning ugly, even with right-aligned time-stamps.  For this, put right-aligned time-stamps into the margin, preferably enable `fringes-outside-margins`, disable filling, enable word wrapping, and set `wrap-prefix` to a preferred value, e.g. the string you had in `lui-fill-type`. (The non-string values accepted in `lui-fill-type` are sadly not accepted here.)
 
@@ -203,15 +235,8 @@ Thanks to several interesting emacs features, Lui buffers can be made to dynamic
        wrap-prefix "    "))
 
 
-## Chanop Commands
-
-The optional module circe-chanop provides the chanop commands `/MODE`,
-`/BANS`, `/KICK`, `/GETOP`, and `/DROPOP`.  To enable these commands:
-
-    (eval-after-load 'circe '(require 'circe-chanop))
-
-
-## Selectively Disable Tracking
+## Tracking
+### Selectively Disable Tracking
 
 Tracking can be fine-tuned on a per-buffer basis by configuring the
 variable `tracking-ignored-buffers`.  The value of this variable is a list
@@ -236,7 +261,7 @@ expressions, not simple strings, so "#c" would match not only "#c", but
 also "#chat".  To match only "#c", give the regular expression "#c$".
 
 
-## Auto-track Ignored Channels on Talk
+### Auto-track Ignored Channels on Talk
 
 Let's say you've set up your `tracking-ignored-buffers` as described above
 to not track certain channels that you usually don't care to follow.  But
@@ -257,30 +282,7 @@ for the rest of the session.
          (ad-activate 'circe-command-SAY)))
 
 
-## Strip mIRC Color Codes
-
-    (eval-after-load 'circe
-      '(defun lui-irc-propertize (&rest args)))
-
-
-## Define a Command
-
-Defining a new slash-command in Circe is trivially easy.  Just define a
-function with a name like circe-command-FOO where FOO, in uppercase, is
-the name of the slash command.  When the command is invoked from the Circe
-prompt, this function is called with a single argument: a string of all
-text given after the command name (and one space) on the command line.  It
-is the responsibility of the command to parse its arguments further.
-
-    (defun circe-command-RECONNECT (&optional ignored)
-      (circe-reconnect))
-
-Note, some of the built-in commands have longer lists of arguments and
-'interactive' forms.  These are simply to allow those commands to be
-called in other contexts such from key bindings or the M-x prompt.
-
-
-## Tracking: Aggressive shortening
+### Tracking: Aggressive shortening
 
 Tracking uses the library shorten.el to shorten buffer names in its
 status.  Shorten can be configured for a number of different styles of
