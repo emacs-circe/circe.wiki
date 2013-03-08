@@ -292,8 +292,6 @@ on possible ways to configure shorten, refer to the docstrings of
 an example config that makes tracking shorten strings more aggressively
 than the default:
 
-    ;;; Tracking: aggressive shortening
-    ;;;
     (defun tracking-shorten-aggressively (lst tail-count)
       (shorten-join-function (butlast lst tail-count)))
 
