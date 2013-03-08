@@ -285,10 +285,12 @@ called in other contexts such from key bindings or the M-x prompt.
 Tracking uses the library shorten.el to shorten buffer names in its
 status.  Shorten can be configured for a number of different styles of
 string shortening; to configure the shortening style used by tracking,
-define a piece of `around` advice.  For information on possible ways to
-configure shorten, refer to the docstrings of `shorten-strings` and
-friends, and the commentary in shorten.el.  Here is an example config that
-makes tracking shorten strings more aggressively than the default:
+define a piece of `around` advice on `tracking-shorten` and dynamically
+bind shorten's configuration variables around `ad-do-it`.  For information
+on possible ways to configure shorten, refer to the docstrings of
+`shorten-strings` and friends, and the commentary in shorten.el.  Here is
+an example config that makes tracking shorten strings more aggressively
+than the default:
 
     ;;; Tracking: aggressive shortening
     ;;;
