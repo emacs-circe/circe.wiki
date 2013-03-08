@@ -278,3 +278,24 @@ is the responsibility of the command to parse its arguments further.
 Note, some of the built-in commands have longer lists of arguments and
 'interactive' forms.  These are simply to allow those commands to be
 called in other contexts such from key bindings or the M-x prompt.
+
+
+## Tracking: Aggressive shortening
+
+Tracking uses the library shorten.el to shorten buffer names in its
+status.  Shorten can be configured for a number of different styles of
+string shortening; to configure the shortening style used by tracking,
+define a piece of `around` advice.  For information on possible ways to
+configure shorten, refer to the docstrings of `shorten-strings` and
+friends, and the commentary in shorten.el.  Here is an example config that
+makes tracking shorten strings more aggressively than the default:
+
+    ;;; Tracking: aggressive shortening
+    ;;;
+    (defun tracking-shorten-aggressively (lst tail-count)
+      (shorten-join-function (butlast lst tail-count)))
+
+    (defadvice tracking-shorten (around tracking-shorten-aggressively)
+      (let ((shorten-join-function #'tracking-shorten-aggressively))
+        ad-do-it))
+    (ad-activate 'tracking-shorten)
