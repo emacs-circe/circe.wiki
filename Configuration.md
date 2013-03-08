@@ -293,7 +293,7 @@ an example config that makes tracking shorten strings more aggressively
 than the default:
 
     (defun tracking-shorten-aggressively (lst tail-count)
-      (shorten-join-function (butlast lst tail-count)))
+      (shorten-join (butlast lst tail-count)))
 
     (defadvice tracking-shorten (around tracking-shorten-aggressively)
       (let ((shorten-join-function #'tracking-shorten-aggressively))
