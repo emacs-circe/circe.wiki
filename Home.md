@@ -68,3 +68,4 @@ It looks like Emacs. Except it has IRC.
 
 * [ERC](http://www.emacswiki.org/cgi-bin/wiki/EmacsIRCClient)
 * [rcirc](http://www.emacswiki.org/emacs/rcirc)
+* [weechat.el](https://github.com/the-kenny/weechat.el)
