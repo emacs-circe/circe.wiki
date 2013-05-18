@@ -301,3 +301,30 @@ than the default:
       (let ((shorten-join-function #'tracking-shorten-aggressively))
         ad-do-it))
     (ad-activate 'tracking-shorten)
+
+
+
+## Adding a new network
+
+To add support for a completely new type of network, you can either
+put the full network definition in `circe-network-options` or add the
+defaults to `circe-networks`. See the latter for multiple examples.
+
+The following is the Freenode definition:
+
+```Lisp
+("Freenode"
+ :host "irc.freenode.net"
+ :port (6667 . 6697)
+ :nickserv-mask "^NickServ!NickServ@services\\.$"
+ :nickserv-identify-challenge "\C-b/msg\\s-NickServ\\s-identify\\s-<password>\C-b"
+ :nickserv-identify-command "PRIVMSG NickServ :IDENTIFY {nick} {password}"
+ :nickserv-identify-confirmation "^You are now identified for .*\\.$"
+ :nickserv-ghost-command "PRIVMSG NickServ :GHOST {nick} {password}"
+ :nickserv-ghost-confirmation "has been ghosted\\.$\\|is not online\\.$"
+ )
+```
+
+Each of these sets a variable, for example `:nickserv-mask` affects
+`circe-nickserv-mask` (which see). You can add your own network
+definitions based on this.
