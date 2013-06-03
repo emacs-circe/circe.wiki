@@ -235,6 +235,13 @@ Thanks to several interesting emacs features, Lui buffers can be made to dynamic
        wrap-prefix "    "))
 
 
+### Highlight Keywords
+
+The variable `lui-highlight-keywords` gives a list of words to highlight
+in a lui buffer.  This can be used, for example, to highlight pal / friend
+nicknames in circe buffers.  See its docstring for more information.
+
+
 ## Tracking
 ### Selectively Disable Tracking
 
