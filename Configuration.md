@@ -174,6 +174,20 @@ Note, some of the built-in commands have longer lists of arguments and
 called in other contexts such from key bindings or the M-x prompt.
 
 
+### Gray Out Bot Text
+
+Here is how to gray out, and not track, channel messages from known bots.
+
+```Lisp
+(defvar my-circe-bot-list '("fsbot" "rudybot"))
+(defun my-circe-message-option-bot (nick &rest ignored)
+  (when (member nick my-circe-bot-list)
+    '((text-properties . (face circe-fool-face
+                          lui-do-not-track t)))))
+(add-hook 'circe-message-option-functions 'my-circe-message-option-bot)
+```
+
+
 ## Lui
 ### Spell Checker
 
