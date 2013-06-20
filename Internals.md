@@ -1,10 +1,10 @@
 This article gives an overview of Circe's architecture --- in other words, what calls what in Circe's key subsystems.
 
-# Incoming
+## Incoming
 
 The main part of what Circe does consists of its handling of incoming IRC messages.  As with any Emacs application that talks to another process or network, it all starts in a process-filter function, in this case in a Circe server buffer.  We don't much care about the details of how this works; suffice it to say that the process filter function receives IRC messages from the IRC server, and calls `circe-server-handler` with each complete message.
 
-## circe-server-handler
+### circe-server-handler
 
 Circe-server-handler is our central dispatcher of IRC messages.  It parses them and routes every message down three paths, in this order:
 
@@ -16,11 +16,11 @@ User customizations will normally involve one or both of the first two of these 
 
 The third function (`circe-server-handle-message-internal`) is a lower sort of troll, not normally used for user customizations.  Let's look at that one first.
 
-### circe-server-handle-message-internal
+#### circe-server-handle-message-internal
 
 You could think of this function as handling _protocol level_ bookkeeping.  It watches messages of various command types and keeps the client state in sync with the server.  This includes connection status, keeping track of your nickname, what channels you are on, opening buffers for newly joined channels, and managing user lists for each channel.
 
-### circe-server-handle-message
+#### circe-server-handle-message
 
 This is the incoming message dispatcher for non-display features, many built in to circe, some provided by extensions, and of course, user customizations as well.  Each message that come into `circe-server-handle-message` gets passed on to two dispatches:
 
@@ -32,7 +32,7 @@ This is the incoming message dispatcher for non-display features, many built in 
 
     This hook is for extensions to conveniently enable and disable themselves (see e.g. circe-lagmon) or for when a single handler needs to respond to more than one message type.
 
-### circe-server-display-message
+#### circe-server-display-message
 
 This is the incoming message dispatcher for display-oriented features.  The display branch of the incoming message system has slightly different conventions from the general-purpose handler branch described in the previous section.
 
@@ -44,7 +44,7 @@ Display handlers are set with `circe-set-display-handler`.  See the docstring of
 
 A display handler's job is basically to determine what buffer (or buffers) to display the incoming message in, and then call `circe-display` in that buffer, passing an appropriate format string and arguments.  For server messages, `circe-server-message` can be used instead of `circe-display`.
 
-# Outgoing
+## Outgoing
 
 (Sending messages)
 
