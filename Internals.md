@@ -38,7 +38,7 @@ This is the incoming message dispatcher for display-oriented features.  The disp
 
   - a display handler can be either a function, or a shorthand form, which is a list of two elements: (TARGET FORMAT-STRING)
   - for any given command, there can be only one display handler
-  - if no display handler is found for an incoming message, a default is used.
+  - if no display handler is found for an incoming message, the message is displayed with a default display handler.
 
 Display handlers are set with `circe-set-display-handler`.  See the docstring of that function for more detailed information about display handlers.
 
