@@ -34,9 +34,13 @@ This is the incoming message dispatcher for non-display features, many built in 
 
 ### circe-server-display-message
 
-This is the incoming message dispatcher for display-oriented features.  Sometimes it is nice to split a feature into display and non-display parts; other times, you may see the display handler doing it all.  The one sure thing is that if a customization concerns how an IRC message gets displayed, this is where it belongs.
+This is the incoming message dispatcher for display-oriented features.  The display branch of the incoming message system has slightly different conventions from the general-purpose handler branch described in the previous section.
 
-Display handlers are set with `circe-set-display-handler`, and unlike the general-purpose handlers of the previous section, for any given command, **there can be only one** display handler.  Also unique to display handlers, a display handler can either be a function, or a shorthand form, given as a list of two elements: (TARGET FORMAT-STRING).  See the docstring of `circe-set-display-handler` for more information on this.  If no display handler is found for an incoming message, a default display is generated.
+  - a display handler can be either a function, or a shorthand form, which is a list of two elements: (TARGET FORMAT-STRING)
+  - for any given command, there can be only one display handler
+  - if no display handler is found for an incoming message, a default is used.
+
+Display handlers are set with `circe-set-display-handler`.  See the docstring of that function for more detailed information about display handlers.
 
 A display handler's job is basically to determine what buffer (or buffers) to display the incoming message in, and then call `circe-display` in that buffer, passing an appropriate format string and arguments.  For server messages, `circe-server-message` can be used instead of `circe-display`.
 
