@@ -24,6 +24,7 @@ _The picture shows "[Circe](http://en.wikipedia.org/wiki/Circe) Offering the Cup
 ### Programmer
 
 * [[Hacking]], if you want to contribute to Circe
+* [[Internals]], overview of Circe architecture
 
 #### Libraries
 
