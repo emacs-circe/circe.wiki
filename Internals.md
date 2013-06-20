@@ -22,6 +22,8 @@ The third function (`circe-server-handle-message-internal`) is a lower sort of t
 
 You could think of this function as handling _protocol level_ bookkeeping.  It watches messages of various command types and keeps the client state in sync with the server.  This includes connection status, keeping track of your nickname, what channels you are on, opening buffers for newly joined channels, and managing user lists for each channel.
 
+These handlers are run even when a user customization causes an error or other unexpected things happen. This is meant only for the most important parts of Circe that should not be overridden by users no matter what.
+
 #### circe-server-handle-message
 
 This is the incoming message dispatcher for non-display features, many built in to circe, some provided by extensions, and of course, user customizations as well.  Each message that come into `circe-server-handle-message` gets passed on to two dispatches:
