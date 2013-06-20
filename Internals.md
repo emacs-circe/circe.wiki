@@ -26,7 +26,7 @@ This is the incoming message dispatcher for non-display features, many built in 
 
   - Message handlers
 
-    Message handlers are functions that have been registered to handle a certain message command type, by `circe-add-message-handler`.  There can be more than one message handler for any given command.  This is what you will use for customizations most of the time.
+    Message handlers are functions that have been registered to handle a certain message command type, by `circe-add-message-handler`.  There can be more than one message handler for any given command.  This is the more commonly used of the two dispatches.
 
   - Functions in `circe-receive-message-functions`
 
