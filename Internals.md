@@ -36,6 +36,8 @@ This is the incoming message dispatcher for non-display features, many built in 
 
     This hook is for extensions to conveniently enable and disable themselves (see e.g. circe-lagmon) or for when a single handler needs to respond to more than one message type.
 
+    Strictly speaking, this is the legacy way of handling messages, as it is a subset of the message handlers and predates the existence of the individual handlers. It’s still supported and useful at times.
+
 #### circe-server-display-message
 
 This is the incoming message dispatcher for display-oriented features.  The display branch of the incoming message system has slightly different conventions from the general-purpose handler branch described in the previous section.
