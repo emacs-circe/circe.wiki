@@ -50,6 +50,8 @@ Display handlers are set with `circe-set-display-handler`.  See the docstring of
 
 A display handler's job is basically to determine what buffer (or buffers) to display the incoming message in, and then call `circe-display` in that buffer, passing an appropriate format string and arguments.  For server messages, `circe-server-message` can be used instead of `circe-display`.
 
+The main semantic difference between message handling and display handling is that there is exactly one display handler per message (Circe provides a default if there is none configured), but there can be any number of message handlers.
+
 ## Outgoing
 
 (Sending messages)
