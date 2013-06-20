@@ -52,8 +52,23 @@ A display handler's job is basically to determine what buffer (or buffers) to di
 
 The main semantic difference between message handling and display handling is that there is exactly one display handler per message (Circe provides a default if there is none configured), but there can be any number of message handlers.
 
+
 ## Outgoing
 
-(Sending messages)
+The outgoing message system is pretty simple, and there is not a lot to be said about it.  Messages can be sent interactively from the Circe prompt line, or non-interactively from code.  Ultimately, the interactive case uses the primitives of the non-interactive case, so let's quickly go over the interactive case first.
 
-To-do
+### Interactive
+
+Circe is built on Lui, and Lui provides a special binding for the return key that invokes special processing if the point is after the prompt.  Circe has registered the procedure `circe-chat-input` with Lui as the function to perform this processing.
+
+#### circe-chat-input
+
+This function is called by Lui with user input that may consist of one or more lines of text.  It decides whether the input is an IRC slash command, or whether it is ordinary text to be sent as a message to the target of the current buffer (an IRC channel or user).  Such messages are split on newlines and then passed to `circe-command-SAY`.  If the text is an IRC command, then the proper function for sending that command is looked up and called.  This brings us to the non-interactive case.
+
+### Non-interactive
+
+Non-interactive message sending all goes through the procedure `circe-server-send`.  This procedure takes a properly formatted IRC message, encodes it with the proper coding system for the server (if necessary), appends a newline, and sends it off.
+
+For most purposes though, you won't have to call `circe-server-send` and concern yourself with IRC message formatting, because Circe contains a lot of utilities that do this low-level stuff for you.  They are the IRC slash-command procedures, named in the pattern, `circe-command-FOO`, where FOO, in all uppercase letters, names the slash-command that the procedure handles.  If you are writing a bit of code for Circe and you want to send a message to the target of a certain buffer, you just switch to that buffer and call `circe-command-SAY`.  To join a channel, `circe-command-JOIN`.  To send a CTCP command, `circe-command-CTCP`.  Et cetera.  If what you want to do is not already encapsulated by one of these command procedures, then go ahead and use `circe-server-send`.  It doesn't bite.
+
+And that is about all there is to say about Circe's outgoing message system.  Happy hacking.
