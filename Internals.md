@@ -2,7 +2,7 @@
 
 This article gives an overview of Circe's architecture — in other words, what calls what in Circe's key subsystems.
 
-## Incoming
+## Incoming Message System
 
 The main part of what Circe does consists of its handling of incoming IRC messages.  As with any Emacs application that talks to another process or network, it all starts in a process-filter function, in this case in a Circe server buffer.  We don't much care about the details of how this works; suffice it to say that the process filter function receives IRC messages from the IRC server, and calls `circe-server-handler` with each complete message.
 
@@ -53,7 +53,7 @@ A display handler's job is basically to determine what buffer (or buffers) to di
 The main semantic difference between message handling and display handling is that there is exactly one display handler per message (Circe provides a default if there is none configured), but there can be any number of message handlers.
 
 
-## Outgoing
+## Outgoing Message System
 
 The outgoing message system is pretty simple, and there is not a lot to be said about it.  Messages can be sent interactively from the Circe prompt line, or non-interactively from code.  Ultimately, the interactive case uses the primitives of the non-interactive case, so let's quickly go over the interactive case first.
 
