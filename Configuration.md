@@ -188,13 +188,13 @@ Here is how to gray out, and not track, channel messages from known bots.
 ```
 
 
-### ChanServ welcome messages in appropriate channel buffer
+### ChanServ welcome notices in appropriate channel buffer
 
 The ChanServ service on Freenode and elsewhere can send a welcome notice
-to joining users.  Since these notices are directed to the user, not the
-channel, Circe will ordinarily display them in your last active Circe
-buffer (for the server).  The following hack is a way to have these
-welcome notices displayed in the buffer of the channel that they are
+to joining users of a channel.  Since these notices are directed to the
+user, not the channel, Circe will ordinarily display them in your last
+active Circe buffer (for the server).  The following hack is a way to have
+these welcome notices displayed in the buffer of the channel that they are
 about.  It does so by means of both a display handler and a message
 handler.  The display handler tells Circe to ignore the message.  The
 message handler sets up an appropriate "active buffer" to receive the
