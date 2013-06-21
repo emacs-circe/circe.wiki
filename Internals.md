@@ -16,7 +16,7 @@ Circe-server-handler is our central dispatcher of IRC messages.  It parses them 
 
 User customizations will normally involve one or both of the first two of these functions.  They can be viewed as a pair, with a division of labor between _displaying_ and _handling_.  Handling is kind of a catch-all term for everything that isn't displaying, such as automated replies, maintaining state, etc; in some cases, the boundary between these concerns is a little bit fuzzy.
 
-The third function (`circe-server-handle-message-internal`) is a lower sort of troll, not normally used for user customizations.  Let's look at that one first.
+The third function, `circe-server-handle-message-internal`, is a lower sort of troll, not normally used for user customizations.  Let's look at that one first.
 
 #### circe-server-handle-message-internal
 
