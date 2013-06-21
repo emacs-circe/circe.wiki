@@ -188,7 +188,7 @@ Here is how to gray out, and not track, channel messages from known bots.
 ```
 
 
-### ChanServ welcome messages in appropriate channel
+### ChanServ welcome messages in appropriate channel buffer
 
 The ChanServ service on Freenode and elsewhere can send a welcome notice
 to joining users.  Since these notices are directed to the user, not the
