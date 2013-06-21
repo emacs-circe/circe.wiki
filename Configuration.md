@@ -201,20 +201,22 @@ message handler sets up an appropriate "active buffer" to receive the
 message, then calls back into the display system.  This method avoids
 redefining `circe-display-NOTICE`, which is undesirable.
 
-    (defun my-circe-message-option-chanserv (nick user host command args)
-      (when (and (string= "ChanServ" nick)
-                 (string-match "^\\[#.+?\\]" (cadr args)))
-        '((dont-display . t))))
-    (add-hook 'circe-message-option-functions 'my-circe-message-option-chanserv)
+```Lisp
+(defun my-circe-message-option-chanserv (nick user host command args)
+  (when (and (string= "ChanServ" nick)
+             (string-match "^\\[#.+?\\]" (cadr args)))
+    '((dont-display . t))))
+(add-hook 'circe-message-option-functions 'my-circe-message-option-chanserv)
 
-    (defun my-circe-chanserv-message-handler (nick user host command args)
-      (when (and (string= "ChanServ" nick)
-                 (string-match "^\\[\\(#.+?\\)\\]" (cadr args)))
-        (let* ((channel (match-string 1 (cadr args)))
-               (buffer (circe-server-get-chat-buffer channel t)))
-          (let ((circe-server-last-active-buffer buffer))
-            (circe-display-NOTICE nick user host command args)))))
-    (circe-add-message-handler "NOTICE" 'my-circe-chanserv-message-handler)
+(defun my-circe-chanserv-message-handler (nick user host command args)
+  (when (and (string= "ChanServ" nick)
+             (string-match "^\\[\\(#.+?\\)\\]" (cadr args)))
+    (let* ((channel (match-string 1 (cadr args)))
+           (buffer (circe-server-get-chat-buffer channel t)))
+      (let ((circe-server-last-active-buffer buffer))
+        (circe-display-NOTICE nick user host command args)))))
+(circe-add-message-handler "NOTICE" 'my-circe-chanserv-message-handler)
+```
 
 
 
