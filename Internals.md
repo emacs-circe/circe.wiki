@@ -1,6 +1,6 @@
 # Internals
 
-This article gives an overview of Circe's architecture --- in other words, what calls what in Circe's key subsystems.
+This article gives an overview of Circe's architecture — in other words, what calls what in Circe's key subsystems.
 
 ## Incoming
 
