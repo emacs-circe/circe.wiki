@@ -77,6 +77,28 @@ simple command to connect to them all.
   (circe "IRCnet"))
 ```
 
+To make this a bit smarter (e.g. against accidentally running M-x irc and
+opening a second connection to all the networks, when one meant to run M-x
+circe), the following pair of functions can be used, with
+`circe-maybe-connect` meant to replace `circe` in the above definition of
+the command `irc`.
+
+```Lisp
+(defun circe-network-connected-p (network)
+  (catch 'return
+    (dolist (buffer (circe-server-buffers))
+      (if (string= network circe-server-network)
+          (throw 'return t)))))
+
+(defun circe-maybe-connect (network)
+  (if (or (not (circe-network-connected-p network))
+          (y-or-n-p (format
+                     "Already connected to %s, reconnect?" network)
+                    nil))
+      (circe network)))
+
+```
+
 
 ### Hiding the Join/Part Spam
 
@@ -295,7 +317,13 @@ emacs to turn on margins for your circe buffers.
 
 ### Fluid-width windows
 
-Thanks to several interesting emacs features, Lui buffers can be made to dynamically fit arbitrary window sizes without turning ugly, even with right-aligned time-stamps.  For this, put right-aligned time-stamps into the margin, preferably enable `fringes-outside-margins`, disable filling, enable word wrapping, and set `wrap-prefix` to a preferred value, e.g. the string you had in `lui-fill-type`. (The non-string values accepted in `lui-fill-type` are sadly not accepted here.)
+Thanks to several interesting emacs features, Lui buffers can be made to
+dynamically fit arbitrary window sizes without turning ugly, even with
+right-aligned time-stamps.  For this, put right-aligned time-stamps into
+the margin, preferably enable `fringes-outside-margins`, disable filling,
+enable word wrapping, and set `wrap-prefix` to a preferred value, e.g. the
+string you had in `lui-fill-type`. (The non-string values accepted in
+`lui-fill-type` are sadly not accepted here.)
 
     (setq
      lui-time-stamp-position 'right-margin
