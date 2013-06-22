@@ -85,18 +85,21 @@ the command `irc`.
 
 ```Lisp
 (defun circe-network-connected-p (network)
+  "Return non-nil if there's any Circe server-buffer whose
+`circe-server-netwok' is NETWORK."
   (catch 'return
     (dolist (buffer (circe-server-buffers))
-      (if (string= network circe-server-network)
-          (throw 'return t)))))
+      (with-current-buffer buffer
+        (if (string= network circe-server-network)
+            (throw 'return t))))))
 
 (defun circe-maybe-connect (network)
+  "Connect to NETWORK, but ask user for confirmation if it's
+already been connected to."
+  (interactive "sNetwork: ")
   (if (or (not (circe-network-connected-p network))
-          (y-or-n-p (format
-                     "Already connected to %s, reconnect?" network)
-                    nil))
+          (y-or-n-p (format "Already connected to %s, reconnect?" network)))
       (circe network)))
-
 ```
 
 
