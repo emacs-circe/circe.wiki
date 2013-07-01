@@ -246,6 +246,40 @@ handler for notices.  This method avoids redefining
 (circe-add-message-handler "NOTICE" 'my-circe-chanserv-message-handler)
 ```
 
+#### Adding message-options to the rerouted display
+
+When you reroute the display of a message as shown in this section, the
+initial application of `dont-display` suppresses any other display message
+options, namely text-properties that you might want to supply.  We can
+hack around that by a small modification to the inner `let` form of
+`my-circe-chanserv-message-handler`.  We'll be dealing with internal
+details of the message-options system, so please note, **this is a
+hack**.
+
+Define a message option function for the options you want to apply to the
+rerouted display:
+
+```
+(defun my-circe-message-option-chanserv-dont-track (nick user host command args)
+  '((text-properties . (lui-do-not-track t
+                        face highlight))))
+```
+
+Then modify the inner `let` form of `my-circe-chanserv-message-handler` so
+that it looks like this, instead:
+
+```
+(let ((circe-server-last-active-buffer buffer)
+      ;; hack in some message options for the rerouted display..
+      (circe-message-option-cache (make-hash-table :test 'equal))
+      (circe-message-option-functions
+       '(my-circe-message-option-chanserv-dont-track)))
+  (circe-display-NOTICE nick user host command args))
+```
+
+You might obviously want to take out the `face highlight` from the
+message-options, but applying some color is just an easy way to verify
+that it's working.
 
 
 ## Lui
