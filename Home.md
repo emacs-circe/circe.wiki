@@ -65,8 +65,13 @@ It looks like Emacs. Except it has IRC.
 [Full size version](wiki/images/circe-screenshot.png)
 
 
-## Other Clients for Emacs
+## Other IRC Clients for Emacs
 
 * [ERC](http://www.emacswiki.org/cgi-bin/wiki/EmacsIRCClient)
 * [rcirc](http://www.emacswiki.org/emacs/rcirc)
 * [weechat.el](https://github.com/the-kenny/weechat.el)
+
+
+## Related Programs
+
+* [efire](https://github.com/capitaomorte/efire), a Campfire client that uses lui and tracking.el.
