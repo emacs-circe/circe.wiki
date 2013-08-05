@@ -18,7 +18,7 @@ values easily.
       `(("Freenode"
          :nick "forcer"
          :channels ("#emacs" "#emacs-circe")
-         :nickserv-password ,freenode-passwd
+         :nickserv-password ,freenode-password
          )))
 ```
 
