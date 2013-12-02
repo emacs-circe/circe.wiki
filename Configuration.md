@@ -445,3 +445,60 @@ than the default:
       (let ((shorten-join-function #'shorten-join-sans-tail))
         ad-do-it))
     (ad-activate 'tracking-shorten)
+
+### Tracking: Send desktop notifications on buffer activity
+
+Use notifications.el to send desktop notifications on buffer activity. This depends on magnars s.el string manipulation library.
+
+In my emacs I had to patch notifications.el using the following patch - if you try this out and get
+
+    D-Bus error: "Type of message, `(i)', does not match expected type `(u)'
+
+in your Messages buffer, use the following patch
+
+    --- notifications.el	2013-12-02 08:56:29.393620567 +0100
+    +++ notifications.el.old	2013-12-02 10:53:18.803264520 +0100
+    @@ -344,7 +344,7 @@
+                     notifications-path
+                     notifications-interface
+                     notifications-close-notification-method
+    -                    :uint32 id))
+    +                    :int32 id))
+     
+     (defvar dbus-debug) ; used in the macroexpansion of dbus-ignore-errors
+
+Here is the code 
+
+    (require 'notifications)
+    (require 's)
+
+    (defvar tom/chatnotification nil
+      "ID of the last send desktop notification.")
+    (defvar tom/lastchatnotification 0
+      "Time of the last send notification, seconds since epoch as float")
+    (defvar tom/lastbufferlist nil
+      "The value of tracking-buffers when we last notified")
+    (defvar tom/chatnotifyintervall 90
+      "Minimal delay between chat activity notifications in seconds")
+
+    (defadvice tracking-add-buffer (after tracking-desktop-notify activate)
+      (let ((current-t (float-time))
+            (current-bl (s-replace-all
+                         '(("&" . "-and-")("@" . "-at-"))
+                         (s-join "\n" tracking-buffers))))
+        ;; min tom/chatnotifyintervall seconds since last delay?
+        (if (and (not (eql current-bl tom/lastbufferlist))
+                 (> (- current-t tom/lastchatnotification) tom/chatnotifyintervall))
+            (progn
+              ;; delete alst notification id any
+              (and tom/chatnotification (notifications-close-notification tom/chatnotification))
+              ;; remember time and notify
+              (setq  tom/lastchatnotification current-t
+                     tom/lastbufferlist current-bl
+                     tom/chatnotification (notifications-notify 
+                                           :title "Emacs Active Buffers"
+                                           :body current-bl
+                                           :timeout 750
+                                           :desktop-entry "emacs24"
+                                           :sound-name "message-new-entry"
+                                           :transient))))))
