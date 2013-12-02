@@ -479,7 +479,7 @@ Here is the code
     (defvar tom/lastbufferlist nil
       "The value of tracking-buffers when we last notified")
     (defvar tom/chatnotifyintervall 90
-      "Minimal delay between chat activity notifications in seconds")
+      "Minimum delay between chat activity notifications in seconds")
 
     (defadvice tracking-add-buffer (after tracking-desktop-notify activate)
       (let ((current-t (float-time))
