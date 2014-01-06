@@ -186,10 +186,13 @@ The optional module circe-chanop provides the chanop commands `/MODE`,
     ;;; Strip mIRC codes in certain channels
     ;;;
     (defvar my-circe-strip-mirc-codes-channels '())
-    (defadvice lui-irc-propertize (around strip-mirc-codes)
-      (unless (member (buffer-name) my-circe-strip-mirc-codes-channels)
-        ad-do-it))
-    (ad-activate 'lui-irc-propertize)
+    (eval-after-load 'circe
+      '(progn
+         (defadvice lui-irc-propertize (around strip-mirc-codes)
+           (unless (member (buffer-name) my-circe-strip-mirc-codes-channels)
+             ad-do-it))
+         (ad-activate 'lui-irc-propertize)))
+
 
 ### Define a Command
 
