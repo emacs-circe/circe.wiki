@@ -479,7 +479,7 @@ in your Messages buffer, use the following patch
      
      (defvar dbus-debug) ; used in the macroexpansion of dbus-ignore-errors
 
-Here is the code 
+Here is the code -- ampersand, greater and lesser characters will be replaced by there corresponding entity, as desktop notifications may contain xml/html like markup.
 
     (require 'notifications)
     (require 's)
@@ -492,6 +492,19 @@ Here is the code
       "The value of tracking-buffers when we last notified")
     (defvar tom/chatnotifyintervall 90
       "Minimum delay between chat activity notifications in seconds")
+
+    (defun tom/replace-html-chars (text)
+      "Replace “<” to “&lt;” and other chars in TEXT."
+      (save-restriction      
+        (with-temp-buffer
+          (insert text)
+          (goto-char (point-min))
+          (while (search-forward "&" nil t) (replace-match "&amp;" nil t))
+          (goto-char (point-min))
+          (while (search-forward "<" nil t) (replace-match "&lt;" nil t))
+          (goto-char (point-min))
+          (while (search-forward ">" nil t) (replace-match "&gt;" nil t))
+          (buffer-string))))
 
     (defadvice tracking-add-buffer (after tracking-desktop-notify activate)
       (let ((current-t (float-time))
@@ -507,7 +520,7 @@ Here is the code
                      tom/lastbufferlist current-bl
                      tom/chatnotification (notifications-notify 
                                            :title "Emacs Active Buffers"
-                                           :body current-bl
+                                           :body (tom/replace-html-chars current-bl)
                                            :timeout 750
                                            :desktop-entry "emacs24"
                                            :sound-name "message-new-entry"
