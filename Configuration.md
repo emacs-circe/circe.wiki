@@ -526,3 +526,7 @@ Here is the code -- ampersand, greater and lesser characters will be replaced by
                                            :desktop-entry "emacs24"
                                            :sound-name "message-new-entry"
                                            :transient))))))
+
+### Tracking: Send desktop notifications when nick is mentioned
+
+Take a look at [circe-notifications](https://github.com/eqyiel/circe-notifications) and the configuration example there.  It works like `erc-desktop-notifications` and the code above but tries to avoid redundant messages.  For instance, it won't send a notification if the channel it came from is visible, and prevents spam by making sure that a defined amount of time has elapsed before sending another message from any one user.
