@@ -321,8 +321,8 @@ To enable logging per buffer, use `M-x enable-lui-logging` or add the
 following to your `.emacs` to enable it for every channel buffer:
 
 ```Lisp
-(require 'lui-logging)
-(add-hook 'circe-channel-mode-hook 'enable-lui-logging)
+(load "lui-logging" nil t)
+(enable-lui-logging-globally)
 ```
 
 
