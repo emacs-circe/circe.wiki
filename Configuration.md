@@ -387,6 +387,9 @@ string you had in `lui-fill-type`. (The non-string values accepted in
        word-wrap t
        wrap-prefix "    "))
 
+On a graphical display, emacs will display continuation indicators in the fringe by default when `word-wrap` is enabled.  These can be disabled by adding the following form to the above `my-lui-setup` function.
+
+    (setf (cdr (assoc 'continuation fringe-indicator-alist)) nil))
 
 ### Highlight Keywords
 
