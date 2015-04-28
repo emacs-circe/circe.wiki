@@ -18,8 +18,7 @@ values easily.
       `(("Freenode"
          :nick "forcer"
          :channels ("#emacs" "#emacs-circe")
-         :nickserv-password ,freenode-password
-         )))
+         :nickserv-password ,freenode-password)))
 ```
 
 Once you have that, you can just use `M-x circe RET Freenode RET` to
@@ -36,6 +35,38 @@ good idea to keep your passwords out of your `.emacs`. I use a
 Then I can just use `(load-file "~/.private.el")` before I use
 passwords in my `.emacs`.
 
+### Safer password management
+
+While the previously demonstrated method is simple and convenient, it
+comes with a serious drawback: Your password may end up in Emacs
+backtraces!  To prevent this problem, it is possible to use a function
+name instead of a plaintext password, it will get called later by
+Circe with the associated nickname to determine the password to be
+used.
+
+```elisp
+(setq my-credentials-file "~/.private.el")
+
+(defun my-nickserv-password (_)
+  (with-temp-buffer
+    (insert-file-contents-literally my-credentials-file)
+    (plist-get (read (buffer-string)) :nickserv-password)))
+
+(setq circe-network-options
+      '(("Freenode"
+         :nick "forcer"
+         :channels ("#emacs" "#emacs-circe")
+         :nickserv-password my-nickserv-password)))
+```
+
+The credentials file will look a bit differently:
+
+```elisp
+(:nickserv-password "top-secret-string")
+```
+
+Feel free to adapt this example to your likings, for example by making
+use of a GPG keyring.
 
 ### Adding a new network
 
