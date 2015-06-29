@@ -185,7 +185,7 @@ to tell what of it exactly changed. Circe has a feature to actually
 display a diff for a topic change. Try it!
 
 ```Lisp
-(setq circe-format-server-topic "*** Topic change by {origin}: {topic-diff}")
+(setq circe-format-server-topic "*** Topic change by {userhost}: {topic-diff}")
 ```
 
 
