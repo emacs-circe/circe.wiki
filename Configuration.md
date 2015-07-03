@@ -93,6 +93,31 @@ Each of these sets a variable, for example `:nickserv-mask` affects
 `circe-nickserv-mask` (which see). You can add your own network
 definitions based on this.
 
+### Tab Completion
+
+Circe is using Emacs' built-in completion support by default which
+opens a window with candidates you can select with the mouse.  It is
+possible to enable a more traditional inline variant in Emacs 24.1 or
+newer:
+
+```elisp
+(setq circe-use-cycle-completion t)
+```
+
+If you get a [helm](https://github.com/emacs-helm/helm) buffer when
+completing nicknames, this can be disabled by either not using
+`helm-mode` at all or customizing the following part of it:
+
+```elisp
+(setq helm-mode-no-completion-in-region-in-modes
+      '(circe-channel-mode
+        circe-query-mode
+        circe-server-mode))
+```
+
+See [emacs-helm/helm#673](https://github.com/emacs-helm/helm/issues/673)
+and [jorgenschaefer/circe#193](https://github.com/jorgenschaefer/circe/issues/193)
+for further discussion.
 
 ### Quick IRC Command
 
