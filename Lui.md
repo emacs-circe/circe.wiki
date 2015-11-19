@@ -9,7 +9,7 @@ plugins that work in all lui-based modes.
 
 ## Programmer Usage
 
-To implement a lui mode, just define a moe the derives of `lui-mode`.
+To implement a lui mode, just define a mode the derives of `lui-mode`.
 The important interface functions for you are:
 
 - `lui-mode`
