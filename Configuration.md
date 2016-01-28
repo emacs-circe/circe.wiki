@@ -68,6 +68,18 @@ The credentials file will look a bit differently:
 Feel free to adapt this example to your likings, for example by making
 use of a GPG keyring.
 
+### Join Channels requiring Identification
+
+Some channels might require you to be identified before you can join the channel. As well as configuring your credentials, you should also make sure you add `:after-auth` before the channel list, e.g.
+
+```Lisp
+(setq circe-network-options
+      `(("Freenode"
+         :nick "forcer"
+         :channels (:after-auth "#wildfly" "#hibernate-dev")
+         :nickserv-password ,freenode-password)))
+```
+
 ### Adding a new network
 
 To add support for a completely new type of network, you can either
