@@ -382,8 +382,7 @@ default, except in the channel `#hamburg`, where it will use
 
 The logging module provides a history of chat conversations. Whenever
 a logging enabled chat buffer is closed its contents will be saved in
-a log file. When you enter the same chat again the log will be
-inserted.
+a log file.
 
 To enable logging per buffer, use `M-x enable-lui-logging` or add the 
 following to your `.emacs` to enable it for every channel buffer:
