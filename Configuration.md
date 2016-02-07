@@ -464,6 +464,11 @@ The variable `lui-highlight-keywords` gives a list of words to highlight
 in a lui buffer.  This can be used, for example, to highlight pal / friend
 nicknames in circe buffers.  See its docstring for more information.
 
+### Highlight Markup
+
+It's possible to highlight `*strong text*` or `_emphasized text_` or
+any other kind of inline markup you can think of by customizing
+`lui-formatting-list`.  See its docstring for more information.
 
 ## Tracking
 ### Selectively Disable Tracking
