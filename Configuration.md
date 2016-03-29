@@ -470,6 +470,26 @@ It's possible to highlight `*strong text*` or `_emphasized text_` or
 any other kind of inline markup you can think of by customizing
 `lui-formatting-list`.  See its docstring for more information.
 
+### Track Bar
+
+To track your last reading position in a lui buffer, pick the desired
+behavior and enable the track bar module in your init file:
+
+```elisp
+(setq lui-track-bar-behavior 'before-switch-to-buffer)
+(enable-lui-track-bar)
+```
+
+Other choices for less intrusive behavior would be
+`before-tracking-next-buffer` and `after-sending`.  For maximum
+control, bind the `lui-track-bar-move` command and use it
+interactively:
+
+```elisp
+(eval-after-load 'lui
+  '(define-key lui-mode-map (kbd "C-c C-b") 'lui-track-bar-move))
+```
+
 ## Tracking
 ### Selectively Disable Tracking
 
