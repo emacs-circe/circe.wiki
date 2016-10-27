@@ -236,6 +236,19 @@ display a diff for a topic change. Try it!
                " ")))
 
 
+### Aligning nick names and messages
+
+It is possible to align channel messages by customizing `circe-format-say`:
+
+```elisp
+(setq circe-format-say "{nick:-16s} {body}")
+```
+
+The above example right-pads every nickname to take up 16 spaces at
+most.  See the docstrings of `lui-format` and `format` for further
+details on permitted format control strings.
+
+
 ### Chanop Commands
 
 The optional module circe-chanop provides the chanop commands `/MODE`,
