@@ -41,13 +41,13 @@ While the previously demonstrated method is simple and convenient, it
 comes with a serious drawback: Your password may end up in Emacs
 backtraces!  To prevent this problem, it is possible to use a function
 name instead of a plaintext password, it will get called later by
-Circe with the associated nickname to determine the password to be
+Circe with the associated server to determine the password to be
 used.
 
 ```elisp
 (setq my-credentials-file "~/.private.el")
 
-(defun my-nickserv-password (_)
+(defun my-nickserv-password (server)
   (with-temp-buffer
     (insert-file-contents-literally my-credentials-file)
     (plist-get (read (buffer-string)) :nickserv-password)))
