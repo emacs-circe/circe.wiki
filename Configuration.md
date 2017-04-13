@@ -65,8 +65,37 @@ The credentials file will look a bit differently:
 (:nickserv-password "top-secret-string")
 ```
 
-Feel free to adapt this example to your likings, for example by making
-use of a GPG keyring.
+An even safer example makes use of the auth-source API to read
+GPG-encrypted credentials:
+
+```elisp
+(setq auth-sources '("~/.authinfo.gpg"))
+
+(defun my-fetch-password (&rest params)
+  (require 'auth-source)
+  (let ((match (car (apply 'auth-source-search params))))
+    (if match
+        (let ((secret (plist-get match :secret)))
+          (if (functionp secret)
+              (funcall secret)
+            secret))
+      (error "Password not found for %S" params))))
+
+(defun my-nickserv-password (server)
+  (my-fetch-password :user "forcer" :host "irc.freenode.net"))
+
+(setq circe-network-options
+      '(("Freenode"
+         :nick "forcer"
+         :channels ("#emacs" "#emacs-circe")
+         :nickserv-password my-nickserv-password)))
+```
+
+The contents of the authinfo file might look as follows:
+
+```
+machine irc.freenode.net login forcer password "top-secret-string" port 6667
+```
 
 ### Join Channels requiring Identification
 
