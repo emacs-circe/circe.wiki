@@ -434,6 +434,7 @@ following to your `.emacs` to enable it for every channel buffer:
 (enable-lui-logging-globally)
 ```
 
+Change the directory where logs will be written to by customizing `lui-logging-directory`.
 
 ### Spelling Training
 
