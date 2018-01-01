@@ -365,7 +365,7 @@ handler for notices.  This method avoids redefining
            (buffer (circe-server-get-chat-buffer channel t)))
       (let ((circe-server-last-active-buffer buffer))
         (circe-display-NOTICE nick user host command args)))))
-(circe-add-message-handler "NOTICE" 'my-circe-chanserv-message-handler)
+(circe-set-display-handler "NOTICE" 'my-circe-chanserv-message-handler)
 ```
 
 #### Adding message-options to the rerouted display
