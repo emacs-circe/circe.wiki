@@ -323,6 +323,8 @@ called in other contexts such from key bindings or the M-x prompt.
 
 ### Gray Out Bot Text
 
+*This snippet was broken in [d8cd635165](https://github.com/jorgenschaefer/circe/commit/d8cd63516503da6bde216c737d4bf46fad341109) and needs to be rewritten*
+
 Here is how to gray out, and not track, channel messages from known bots.
 
 ```Lisp
@@ -336,6 +338,8 @@ Here is how to gray out, and not track, channel messages from known bots.
 
 
 ### ChanServ welcome notices in appropriate channel buffer
+
+*This snippet was broken in [d8cd635165](https://github.com/jorgenschaefer/circe/commit/d8cd63516503da6bde216c737d4bf46fad341109) and needs to be rewritten*
 
 The ChanServ service on Freenode and elsewhere can send a welcome notice
 to joining users of a channel.  Since these notices are directed to the
@@ -369,6 +373,8 @@ handler for notices.  This method avoids redefining
 ```
 
 #### Adding message-options to the rerouted display
+
+*This snippet was broken in [d8cd635165](https://github.com/jorgenschaefer/circe/commit/d8cd63516503da6bde216c737d4bf46fad341109) and needs to be rewritten*
 
 When you reroute the display of a message as shown in this section, the
 initial application of `dont-display` suppresses any other display message
