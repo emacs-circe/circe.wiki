@@ -82,7 +82,7 @@ GPG-encrypted credentials:
       (error "Password not found for %S" params))))
 
 (defun my-nickserv-password (server)
-  (my-fetch-password :user "forcer" :host "irc.freenode.net"))
+  (my-fetch-password :login "forcer" :machine "irc.freenode.net"))
 
 (setq circe-network-options
       '(("Freenode"
