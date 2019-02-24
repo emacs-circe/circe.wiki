@@ -464,6 +464,14 @@ Or other words I used repeatedly."
     (error "It's \\"whether\\" and \\"occurrence\\"!")))
 ```
 
+### Inline Nick Reply
+
+Display your own nickname instead of >>> in the channel buffers when you're talking.
+
+```
+`(setq circe-format-self-say "<{nick}> {body}")`.
+```
+
 ### Timestamps in Margins
 
 Emacs 23 added a feature called 'margins' which lets you have annotations
