@@ -469,7 +469,7 @@ Or other words I used repeatedly."
 Display your own nickname instead of >>> in the channel buffers when you're talking.
 
 ```
-`(setq circe-format-self-say "<{nick}> {body}")`.
+(setq circe-format-self-say "<{nick}> {body}")
 ```
 
 ### Timestamps in Margins
