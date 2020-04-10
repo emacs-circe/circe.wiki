@@ -10,8 +10,8 @@ You might want to add a `/znc` command:
 
 ```emacs-lisp
 (defun circe-command-ZNC (what)
-    "Send a message to ZNC incorporated by user '*status'."
-    (circe-command-MSG "*status" what))
+  "Send a message to ZNC incorporated by user '*status'."
+  (circe-command-MSG "*status" what))
 ```
 
 # Ask for password only once
@@ -20,11 +20,10 @@ For each network to which your bouncer stays connected, you have to connect your
 
 ```emacs-lisp
 (defun own/circe-all-bouncer ()
-    "connect to all irc-servers with circe via bouncer."
-    (interactive)
-    (let
-        ((pass (read-passwd "password for MyNickName@bouncer: ")))
-        (circe "freenode"  :pass pass)
-        ;; ...
-        (circe "oftc"      :pass pass)))
+  "connect to all irc-servers with circe via bouncer."
+  (interactive)
+  (let ((pass (read-passwd "password for MyNickName@bouncer: ")))
+    (circe "freenode" :pass pass)
+    ;; ...
+    (circe "oftc" :pass pass)))
 ```
