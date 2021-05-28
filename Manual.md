@@ -11,11 +11,11 @@ Once Circe is installed according to the instructions on the
 `M-x circe`.
 
 At the following prompt, you can either enter a server name or a
-network name. By default, the network _Freenode_ is configured. Just
+network name. By default, the network _Libera Chat_ is configured. Just
 hit `TAB` to expand it. If you use a server name, Circe will also ask
 you for a port number. Usually, that would be 6667.
 
-If you connect to Freenode, you can visit us in the channel
+If you connect to Libera Chat, you can visit us in the channel
 `#emacs-circe`. Just type `/join #emacs-circe` in the Circe server
 buffer. Another good channel to hang out in is `#emacs`.
 
