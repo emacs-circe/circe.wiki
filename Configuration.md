@@ -15,13 +15,13 @@ values easily.
 
 ```Lisp
 (setq circe-network-options
-      `(("Freenode"
-         :nick "forcer"
+      `(("Libera"
+         :nick "yournick"
          :channels ("#emacs" "#emacs-circe")
-         :nickserv-password ,freenode-password)))
+         :nickserv-password ,libera-password)))
 ```
 
-Once you have that, you can just use `M-x circe RET Freenode RET` to
+Once you have that, you can just use `M-x circe RET Libera RET` to
 connect to IRC.
 
 Please note that the example uses password variables. It's usually a
@@ -29,7 +29,7 @@ good idea to keep your passwords out of your `.emacs`. I use a
 `~/.private.el` file that just sets my passwords for me:
 
 ```Lisp
-(setq freenode-password "top-secret-string")
+(setq libera-password "top-secret-string")
 ```
 
 Then I can just use `(load-file "~/.private.el")` before I use
@@ -53,8 +53,8 @@ used.
     (plist-get (read (buffer-string)) :nickserv-password)))
 
 (setq circe-network-options
-      '(("Freenode"
-         :nick "forcer"
+      '(("Libera"
+         :nick "yournick"
          :channels ("#emacs" "#emacs-circe")
          :nickserv-password my-nickserv-password)))
 ```
@@ -82,11 +82,11 @@ GPG-encrypted credentials:
       (error "Password not found for %S" params))))
 
 (defun my-nickserv-password (server)
-  (my-fetch-password :login "forcer" :machine "irc.freenode.net"))
+  (my-fetch-password :login "yournick" :machine "irc.libera.chat"))
 
 (setq circe-network-options
-      '(("Freenode"
-         :nick "forcer"
+      '(("Libera"
+         :nick "yournick"
          :channels ("#emacs" "#emacs-circe")
          :nickserv-password my-nickserv-password)))
 ```
@@ -94,7 +94,7 @@ GPG-encrypted credentials:
 The contents of the authinfo file might look as follows:
 
 ```
-machine irc.freenode.net login forcer password "top-secret-string" port 6667
+machine irc.libera.chat login yournick password "top-secret-string" port 6667
 ```
 
 ### Join Channels requiring Identification
@@ -103,10 +103,10 @@ Some channels might require you to be identified before you can join the channel
 
 ```Lisp
 (setq circe-network-options
-      `(("Freenode"
-         :nick "forcer"
+      `(("Libera"
+         :nick "yournick"
          :channels (:after-auth "#wildfly" "#hibernate-dev")
-         :nickserv-password ,freenode-password)))
+         :nickserv-password ,libera-password)))
 ```
 
 ### Adding a new network
@@ -115,11 +115,11 @@ To add support for a completely new type of network, you can either
 put the full network definition in `circe-network-options` or add the
 defaults to `circe-networks`. See the latter for multiple examples.
 
-The following is the Freenode definition:
+The following is the Libera definition:
 
 ```Lisp
-("Freenode"
- :host "irc.freenode.net"
+("Libera"
+ :host "irc.libera.chat"
  :port (6667 . 6697)
  :nickserv-mask "^NickServ!NickServ@services\\.$"
  :nickserv-identify-challenge "\C-b/msg\\s-NickServ\\s-identify\\s-<password>\C-b"
@@ -169,7 +169,7 @@ simple command to connect to them all.
 (defun irc ()
   "Connect to IRC"
   (interactive)
-  (circe "Freenode")
+  (circe "Libera")
   (circe "Bitlbee")
   (circe "IRCnet"))
 ```
@@ -341,7 +341,7 @@ Here is how to gray out, and not track, channel messages from known bots.
 
 *This snippet was broken in [d8cd635165](https://github.com/jorgenschaefer/circe/commit/d8cd63516503da6bde216c737d4bf46fad341109) and needs to be rewritten*
 
-The ChanServ service on Freenode and elsewhere can send a welcome notice
+The ChanServ service on Libera and elsewhere can send a welcome notice
 to joining users of a channel.  Since these notices are directed to the
 user, not the channel, Circe will ordinarily display them in whatever
 happens to be your last active buffer for the server.  I'm in one channel,
