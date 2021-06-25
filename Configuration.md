@@ -82,7 +82,7 @@ GPG-encrypted credentials:
       (error "Password not found for %S" params))))
 
 (defun my-nickserv-password (server)
-  (my-fetch-password :login "yournick" :machine "irc.libera.chat"))
+  (my-fetch-password :user "yournick" :machine "irc.libera.chat"))
 
 (setq circe-network-options
       '(("Libera"
