@@ -15,13 +15,13 @@ values easily.
 
 ```Lisp
 (setq circe-network-options
-      `(("Libera"
+      `(("Libera Chat"
          :nick "yournick"
          :channels ("#emacs" "#emacs-circe")
          :nickserv-password ,libera-password)))
 ```
 
-Once you have that, you can just use `M-x circe RET Libera RET` to
+Once you have that, you can just use `M-x circe RET Libera Chat RET` to
 connect to IRC.
 
 Please note that the example uses password variables. It's usually a
@@ -53,7 +53,7 @@ used.
     (plist-get (read (buffer-string)) :nickserv-password)))
 
 (setq circe-network-options
-      '(("Libera"
+      '(("Libera Chat"
          :nick "yournick"
          :channels ("#emacs" "#emacs-circe")
          :nickserv-password my-nickserv-password)))
@@ -85,7 +85,7 @@ GPG-encrypted credentials:
   (my-fetch-password :user "yournick" :machine "irc.libera.chat"))
 
 (setq circe-network-options
-      '(("Libera"
+      '(("Libera Chat"
          :nick "yournick"
          :channels ("#emacs" "#emacs-circe")
          :nickserv-password my-nickserv-password)))
@@ -103,7 +103,7 @@ Some channels might require you to be identified before you can join the channel
 
 ```Lisp
 (setq circe-network-options
-      `(("Libera"
+      `(("Libera Chat"
          :nick "yournick"
          :channels (:after-auth "#wildfly" "#hibernate-dev")
          :nickserv-password ,libera-password)))
@@ -168,7 +168,7 @@ simple command to connect to them all.
 (defun irc ()
   "Connect to IRC"
   (interactive)
-  (circe "Libera")
+  (circe "Libera Chat")
   (circe "Bitlbee")
   (circe "IRCnet"))
 ```
