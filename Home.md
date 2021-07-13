@@ -41,7 +41,7 @@ In a shell:
 ```Shell
 mkdir -d ~/.emacs.d/lisp/
 cd ~/.emacs.d/lisp
-git clone git://github.com/jorgenschaefer/circe.git
+git clone git://github.com/emacs-circe/circe.git
 ```
 
 Then add the following to your `.emacs` file:
