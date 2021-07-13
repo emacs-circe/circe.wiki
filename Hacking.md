@@ -2,7 +2,7 @@
 
 ## Release Process
 
-See [RELEASE.md](https://github.com/jorgenschaefer/circe/blob/master/RELEASE.md).
+See [RELEASE.md](https://github.com/emacs-circe/circe/blob/master/RELEASE.md).
 
 ## Emacs Compatibility
 
