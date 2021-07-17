@@ -431,13 +431,20 @@ The logging module provides a history of chat conversations. Whenever
 a logging enabled chat buffer is closed its contents will be saved in
 a log file.
 
-To enable logging per buffer, use `M-x enable-lui-logging` or add the 
-following to your `.emacs` to enable it for every channel buffer:
+There are a few ways to enable logging:
 
-```Lisp
-(load "lui-logging" nil t)
-(enable-lui-logging-globally)
-```
+ - globally:
+   ```elisp
+   (load "lui-logging" nil t)
+   (enable-lui-logging-globally)
+   ```
+ - per network with the `:logging` option:
+   ```elisp
+   (setq circe-network-options
+      '(("Libera Chat"
+         :logging t)))
+   ```
+ - or per buffer with `M-x enable-lui-logging`
 
 Change the directory where logs will be written to by customizing `lui-logging-directory`.
 
