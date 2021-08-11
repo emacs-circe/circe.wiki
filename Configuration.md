@@ -131,7 +131,7 @@ The following is the Libera definition:
 
 Each of these sets a variable, for example `:nickserv-mask` affects
 `circe-nickserv-mask` (which see). You can add your own network
-definitions based on this. Nickserv options need to be registered.
+definitions based on this. The account needs to be registered for the nickserv options to work as expected.
 
 ### Tab Completion
 
