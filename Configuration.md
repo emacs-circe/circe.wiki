@@ -589,15 +589,15 @@ It advises `circe-command-SAY` so that if you speak in one of your
 untracked channels, tracking will automatically be enabled in that channel
 for the rest of the session.
 
-    (eval-after-load 'circe
-      '(progn
-         (defadvice circe-command-SAY (after jjf-circe-unignore-target)
-           (let ((ignored (tracking-ignored-p (current-buffer) nil)))
-             (when ignored
-               (setq tracking-ignored-buffers
-                     (remove ignored tracking-ignored-buffers))
-               (message "This buffer will now be tracked."))))
-         (ad-activate 'circe-command-SAY)))
+    (defun circe-automatically-enable-tracking ()
+  "When talking in an ignored channel, enable tracking for the rest of the session."
+  (let ((ignored (tracking-ignored-p (current-buffer) nil)))
+    (when ignored
+      (setq tracking-ignored-buffers
+            (remove ignored tracking-ignored-buffers))
+      (message "This buffer will now be tracked."))))
+
+    (advice-add #'circe-command-SAY :after #'circe-automatically-enable-tracking)
 
 
 ### Tracking: Aggressive shortening
@@ -612,10 +612,11 @@ of `shorten-strings` and friends, and the commentary in shorten.el.  Here
 is an example config that makes tracking shorten strings more aggressively
 than the default:
 
-    (defadvice tracking-shorten (around tracking-shorten-aggressively)
+    (defun circe-tracking-shorten (orig-fun &rest args)
       (let ((shorten-join-function #'shorten-join-sans-tail))
-        ad-do-it))
-    (ad-activate 'tracking-shorten)
+        (apply orig-fun args)))
+
+    (advice-add #'tracking-shorten :around #'circe-tracking-shorten)
 
 ### Tracking: Send desktop notifications on buffer activity
 
