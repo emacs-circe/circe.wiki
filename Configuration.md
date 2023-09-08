@@ -590,12 +590,12 @@ untracked channels, tracking will automatically be enabled in that channel
 for the rest of the session.
 
     (defun circe-automatically-enable-tracking ()
-  "When talking in an ignored channel, enable tracking for the rest of the session."
-  (let ((ignored (tracking-ignored-p (current-buffer) nil)))
-    (when ignored
-      (setq tracking-ignored-buffers
-            (remove ignored tracking-ignored-buffers))
-      (message "This buffer will now be tracked."))))
+      "When talking in an ignored channel, enable tracking for the rest of the session."
+      (let ((ignored (tracking-ignored-p (current-buffer) nil)))
+        (when ignored
+           (setq tracking-ignored-buffers
+                 (remove ignored tracking-ignored-buffers))
+           (message "This buffer will now be tracked."))))
 
     (advice-add #'circe-command-SAY :after #'circe-automatically-enable-tracking)
 
