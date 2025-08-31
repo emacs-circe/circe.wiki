@@ -25,6 +25,7 @@ flood protection, etc. Some of the less common features include:
 ## IRCv3 support
 
 * [capability-negotiation](https://ircv3.net/specs/extensions/capability-negotiation) (unversioned)
+* [extended-join](https://ircv3.net/specs/extensions/extended-join)
 * [sasl-3.1](https://ircv3.net/specs/extensions/sasl-3.1)
 
 ## Lacking Features
