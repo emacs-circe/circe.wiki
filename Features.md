@@ -22,6 +22,11 @@ flood protection, etc. Some of the less common features include:
   the maximum line length for IRC. This splitting happens at word
   boundaries.
 
+## IRCv3 support
+
+* [capability-negotiation](https://ircv3.net/specs/extensions/capability-negotiation) (unversioned)
+* [sasl-3.1](https://ircv3.net/specs/extensions/sasl-3.1)
+
 ## Lacking Features
 
 * DCC has not been implemented.
