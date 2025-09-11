@@ -4,6 +4,10 @@ This file documents user-visible changes between releases of Circe.
 This includes changes to the libraries in Circe: Lui, tracking and
 lcs.
 
+## New in 2.0 and upwards
+
+All user-visible changes are tracked in [NEWS.md](https://github.com/emacs-circe/circe/commits/master/NEWS.md), which is part of the repository.
+
 ## New in version 1.1, released 2013-03-01
 
 - If a user leaves the channel and rejoins within a short time under
