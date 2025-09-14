@@ -22,8 +22,9 @@ buffer. Another good channel to hang out in is `#emacs`.
 
 ## Compiling Circe
 
-Circe comes with a `build.sh` script to compile the lisp files and
-provide autoloads. This can speed up startup and run time.
+Circe comes with a `scripts/compile` script to compile the lisp files.
+This is useful for manual installation or to hack on Circe itself, as
+it can speed up startup and run time.
 
 The basic steps are the same as for the normal installation:
 
@@ -33,19 +34,19 @@ cd ~/.emacs.d/lisp
 git clone git://github.com/emacs-circe/circe.git
 ```
 
-Then you run `build.sh` in the newly created directory
+Then you run `scripts/compile` in the newly created directory
 
 ```Shell
 cd ~/.emacs.d/lisp/circe
-./build.sh
+./scripts/compile
 ```
 
-This will create a new directory called `build/` which contains all
-Circe files. To use it, simply add the following to your `.emacs`:
+This will byte-compile all elisp files in that directory. To load it
+up, simply add the following to your `.emacs`:
 
 ```Lisp
-(add-to-list 'load-path "~/.emacs.d/lisp/circe/build")
-(require 'circe-autoloads)
+(add-to-list 'load-path "~/.emacs.d/lisp/circe")
+(require 'circe)
 ```
 
 The command `M-x circe` should work as expected.
