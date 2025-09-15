@@ -25,7 +25,9 @@ flood protection, etc. Some of the less common features include:
 ## IRCv3 support
 
 * [capability-negotiation](https://ircv3.net/specs/extensions/capability-negotiation) (unversioned)
+* [chghost](https://ircv3.net/specs/extensions/chghost)
 * [extended-join](https://ircv3.net/specs/extensions/extended-join)
+* [message-tags](https://ircv3.net/specs/extensions/message-tags)
 * [sasl-3.1](https://ircv3.net/specs/extensions/sasl-3.1) (PLAIN with unencrypted username/password, EXTERNAL with client certificate)
 * [setname](https://ircv3.net/specs/extensions/setname)
 * [standard-replies](https://ircv3.net/specs/extensions/standard-replies)
