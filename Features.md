@@ -30,6 +30,7 @@ flood protection, etc. Some of the less common features include:
 * [message-tags](https://ircv3.net/specs/extensions/message-tags)
 * [sasl-3.1](https://ircv3.net/specs/extensions/sasl-3.1) (PLAIN with unencrypted username/password, EXTERNAL with client certificate)
 * [setname](https://ircv3.net/specs/extensions/setname)
+* [server-time](https://ircv3.net/specs/extensions/server-time)
 * [standard-replies](https://ircv3.net/specs/extensions/standard-replies)
 
 ## Lacking Features
